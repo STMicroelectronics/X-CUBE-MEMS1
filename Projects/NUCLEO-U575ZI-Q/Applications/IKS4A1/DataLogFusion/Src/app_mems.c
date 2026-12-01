@@ -2,7 +2,7 @@
   ******************************************************************************
   * File Name          : app_mems.c
   * Description        : This file provides code for the configuration
-  *                      of the STMicroelectronics.X-CUBE-MEMS1.13.0.0 instances.
+  *                      of the STMicroelectronics.X-CUBE-MEMS1.13.1.0 instances.
   ******************************************************************************
   * @attention
   *
@@ -52,7 +52,6 @@ extern "C" {
 #define CLOCK_2KHZ    2000 /* TIM counter clock 2 kHz */
 
 /* Public variables ----------------------------------------------------------*/
-volatile uint8_t DataLoggerActive = 0;
 volatile uint32_t SensorsEnabled = 0;
 char LibVersion[35];
 int32_t LibVersionLen;

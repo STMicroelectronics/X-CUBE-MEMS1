@@ -19,7 +19,7 @@ Two models of publication are proposed for the STM32Cube embedded software:
 
 ## Description
 
-This **stm32u3xx-nucleo** MCU component repository is one element of the **STM32CubeU3** MCU embedded software package, providing the **NUCLEO-STM32U375-Q, NUCLEO-STM32U3C5-Q** BSP BOARD component part.
+This **stm32u3xx-nucleo** MCU component repository is one element of the **STM32CubeU3** MCU embedded software package, providing the **NUCLEO-STM32U375-Q** BSP BOARD component part.
 
 ## Release note
 

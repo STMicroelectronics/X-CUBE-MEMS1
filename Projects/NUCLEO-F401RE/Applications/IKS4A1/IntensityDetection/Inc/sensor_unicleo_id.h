@@ -78,6 +78,8 @@ extern "C" {
 #define MIS2DU12_UNICLEO_ID         48
 #define ASM330LHB_UNICLEO_ID        49
 #define IIS3DWB10IS_UNICLEO_ID      50
+#define LSM6DSK320X_UNICLEO_ID      51
+#define ISM6HGK256X_UNICLEO_ID      52
 
 /* MAG */
 #define LIS3MDL_UNICLEO_ID          1
@@ -99,6 +101,7 @@ extern "C" {
 #define ILPS22QS_UNICLEO_ID         10
 #define ILPS28QSW_UNICLEO_ID        11
 #define LPS28DFW_UNICLEO_ID         12
+#define LPS27DEWO_UNICLEO_ID        13
 
 /* HUM TEMP GAS TMOS */
 #define HTS221_UNICLEO_ID           1
@@ -114,3 +117,4 @@ extern "C" {
 #endif
 
 #endif /* SENSOR_UNICLEO_ID_H */
+

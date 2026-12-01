@@ -35,6 +35,7 @@
   */
 
 /* Private defines -----------------------------------------------------------*/
+
 #ifndef ACC_GYR_UNICLEO_ID
 #define ACC_GYR_UNICLEO_ID UNKNOWN_UNICLEO_ID
 #endif /* ACC_GYR_UNICLEO_ID */
@@ -50,6 +51,9 @@
 #ifndef PRESS_UNICLEO_ID
 #define PRESS_UNICLEO_ID UNKNOWN_UNICLEO_ID
 #endif /* PRESS_UNICLEO_ID */
+
+/* Maximum length of offline data message - change if the structure of OfflineData changes */
+#define MAX_OFFLINE_DATA_LEN 52U
 
 #ifndef GAS_UNICLEO_ID
 #define GAS_UNICLEO_ID UNKNOWN_UNICLEO_ID
@@ -282,7 +286,6 @@ int32_t HandleMSG(Msg_t *Msg)
       }
 
       (void)HAL_TIM_Base_Start_IT(&BSP_IP_TIM_HANDLE);
-      DataLoggerActive = 1;
 
       DataStreamingDest = Msg->Data[1];
       BUILD_REPLY_HEADER(Msg);
@@ -296,7 +299,6 @@ int32_t HandleMSG(Msg_t *Msg)
         return 0;
       }
 
-      DataLoggerActive = 0;
       (void)HAL_TIM_Base_Stop_IT(&BSP_IP_TIM_HANDLE);
 
       /* Disable all sensors */
@@ -329,13 +331,13 @@ int32_t HandleMSG(Msg_t *Msg)
       break;
 
     case CMD_Offline_Data:
-      if (Msg->Len < 55U)
+      msg_offset = 4;
+      msg_count = (uint32_t)Msg->Data[3];
+
+      if (msg_count == 0U || ((uint32_t)Msg->Len < ((uint32_t)msg_offset + (msg_count * MAX_OFFLINE_DATA_LEN))))
       {
         return 0;
       }
-
-      msg_offset = 4;
-      msg_count = (uint32_t)Msg->Data[3];
 
       for (i = 0; i < msg_count; i++)
       {
@@ -349,7 +351,7 @@ int32_t HandleMSG(Msg_t *Msg)
         memcpy(&OfflineData[OfflineDataWriteIndex].humidity, &Msg->Data[msg_offset + 12], 4);
         memcpy(&OfflineData[OfflineDataWriteIndex].gas, &Msg->Data[msg_offset + 16], 4);
 
-        msg_offset += 52;
+        msg_offset += MAX_OFFLINE_DATA_LEN;
 
         OfflineDataCount++;
         if (OfflineDataCount > OFFLINE_DATA_SIZE)

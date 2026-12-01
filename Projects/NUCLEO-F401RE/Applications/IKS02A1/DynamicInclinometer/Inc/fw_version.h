@@ -25,7 +25,7 @@ extern "C" {
 #endif
 
 /* Exported defines ----------------------------------------------------------*/
-#define FW_VERSION  "13.0.0"
+#define FW_VERSION  "13.1.0"
 
 #ifdef __cplusplus
 }

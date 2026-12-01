@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project>
-  <fileVersion>4</fileVersion>
+  <fileVersion>3</fileVersion>
   <configuration>
     <name>MagnetometerCalibration</name>
     <toolchain>
@@ -11,21 +11,9 @@
       <name>General</name>
       <archiveVersion>3</archiveVersion>
       <data>
-        <version>37</version>
+        <version>34</version>
         <wantNonLocal>1</wantNonLocal>
         <debug>1</debug>
-        <option>
-          <name>FPU64</name>
-          <state>1</state>
-        </option>
-        <option>
-          <name>BrowseInfoPath</name>
-          <state>Debug\BrowseInfo</state>
-        </option>
-        <option>
-          <name>OGProductVersion</name>
-          <state>9.30.1.0</state>
-        </option>
         <option>
           <name>ExePath</name>
           <state>MagnetometerCalibration/Exe</state>
@@ -44,11 +32,11 @@
         </option>
         <option>
           <name>Input description</name>
-          <state></state>
+          <state>Full formatting, without multibyte support.</state>
         </option>
         <option>
           <name>Output description</name>
-          <state></state>
+          <state>Full formatting, without multibyte support.</state>
         </option>
         <option>
           <name>GOutputBinary</name>
@@ -61,20 +49,24 @@
         <option>
           <name>GRuntimeLibSelect</name>
           <version>0</version>
-          <state>1</state>
+          <state>2</state>
         </option>
         <option>
           <name>GRuntimeLibSelectSlave</name>
           <version>0</version>
-          <state>1</state>
+          <state>2</state>
         </option>
         <option>
           <name>RTDescription</name>
-          <state></state>
+          <state>Use the full configuration of the C/C++ runtime library. Full locale interface, C locale, file descriptor support, multibytes in printf and scanf, and hex floats in strtod.</state>
+        </option>
+        <option>
+          <name>OGProductVersion</name>
+          <state>6.50.1.4445</state>
         </option>
         <option>
           <name>OGLastSavedByProductVersion</name>
-          <state>9.50.1.69312</state>
+          <state>9.20.1.43525</state>
         </option>
         <option>
           <name>OGChipSelectEditMenu</name>
@@ -98,11 +90,11 @@
         </option>
         <option>
           <name>RTConfigPath2</name>
-          <state></state>
+          <state>$TOOLKIT_DIR$\inc\c\DLib_Config_Full.h</state>
         </option>
         <option>
           <name>GBECoreSlave</name>
-          <version>34</version>
+          <version>31</version>
           <state></state>
         </option>
         <option>
@@ -119,8 +111,8 @@
         </option>
         <option>
           <name>CoreVariant</name>
-          <version>34</version>
-          <state>38</state>
+          <version>31</version>
+          <state>59</state>
         </option>
         <option>
           <name>GFPUDeviceSlave</name>
@@ -129,12 +121,12 @@
         <option>
           <name>FPU2</name>
           <version>0</version>
-          <state>0</state>
+          <state>6</state>
         </option>
         <option>
           <name>NrRegs</name>
           <version>0</version>
-          <state>0</state>
+          <state>1</state>
         </option>
         <option>
           <name>NEON</name>
@@ -142,8 +134,8 @@
         </option>
         <option>
           <name>GFPUCoreSlave2</name>
-          <version>34</version>
-          <state>38</state>
+          <version>31</version>
+          <state>59</state>
         </option>
         <option>
           <name>OGCMSISPackSelectDevice</name>
@@ -203,30 +195,13 @@
           <name>OG_32_64Device</name>
           <state>0</state>
         </option>
-        <option>
-          <name>BuildFilesPath</name>
-          <state>Debug</state>
-        </option>
-        <option>
-          <name>PointerAuthentication</name>
-          <state>0</state>
-        </option>
-        <option>
-          <name>OG_32_64DeviceCoreSlave</name>
-          <version>34</version>
-          <state>38</state>
-        </option>
-        <option>
-          <name>GOutputSo</name>
-          <state>0</state>
-        </option>
       </data>
     </settings>
     <settings>
       <name>ICCARM</name>
       <archiveVersion>2</archiveVersion>
       <data>
-        <version>39</version>
+        <version>37</version>
         <wantNonLocal>1</wantNonLocal>
         <debug>1</debug>
         <option>
@@ -298,7 +273,7 @@
         <option>
           <name>CCAllowList</name>
           <version>1</version>
-          <state>00000000</state>
+          <state>11111110</state>
         </option>
         <option>
           <name>CCDebugInfo</name>
@@ -346,7 +321,7 @@
         </option>
         <option>
           <name>OutputFile</name>
-          <state></state>
+          <state>$FILE_BNAME$.o</state>
         </option>
         <option>
           <name>CCLibConfigHeader</name>
@@ -436,13 +411,17 @@
           <state>0</state>
         </option>
         <option>
+          <name>CCOptimizationNoSizeConstraints</name>
+          <state>0</state>
+        </option>
+        <option>
           <name>CCNoLiteralPool</name>
           <state>0</state>
         </option>
         <option>
           <name>CCOptStrategySlave</name>
           <version>0</version>
-          <state>0</state>
+          <state>1</state>
         </option>
         <option>
           <name>CCGuardCalls</name>
@@ -480,29 +459,13 @@
           <name>CCStackProtection</name>
           <state>0</state>
         </option>
-        <option>
-          <name>CCPointerAutentiction</name>
-          <state>0</state>
-        </option>
-        <option>
-          <name>CCBranchTargetIdentification</name>
-          <state>0</state>
-        </option>
-        <option>
-          <name>CCPosRadRwpi</name>
-          <state>0</state>
-        </option>
-        <option>
-          <name>CCPosSharedSlave</name>
-          <state>0</state>
-        </option>
       </data>
     </settings>
     <settings>
       <name>AARM</name>
       <archiveVersion>2</archiveVersion>
       <data>
-        <version>12</version>
+        <version>11</version>
         <wantNonLocal>1</wantNonLocal>
         <debug>1</debug>
         <option>
@@ -662,10 +625,6 @@
           <name>PreInclude</name>
           <state></state>
         </option>
-        <option>
-          <name>A_32_64Device</name>
-          <state>1</state>
-        </option>
       </data>
     </settings>
     <settings>
@@ -700,24 +659,34 @@
     </settings>
     <settings>
       <name>CUSTOM</name>
-      <archiveVersion>4</archiveVersion>
+      <archiveVersion>3</archiveVersion>
       <data>
         <extensions></extensions>
         <cmdline></cmdline>
+        <hasPrio>0</hasPrio>
         <buildSequence>inputOutputBased</buildSequence>
+      </data>
+    </settings>
+    <settings>
+      <name>BICOMP</name>
+      <archiveVersion>0</archiveVersion>
+      <data></data>
+    </settings>
+    <settings>
+      <name>BUILDACTION</name>
+      <archiveVersion>1</archiveVersion>
+      <data>
+        <prebuild></prebuild>
+        <postbuild></postbuild>
       </data>
     </settings>
     <settings>
       <name>ILINK</name>
       <archiveVersion>0</archiveVersion>
       <data>
-        <version>28</version>
+        <version>26</version>
         <wantNonLocal>1</wantNonLocal>
         <debug>1</debug>
-        <option>
-          <name>IlinkOutputFile</name>
-          <state>MagnetometerCalibration.out</state>
-        </option>
         <option>
           <name>IlinkLibIOConfig</name>
           <state>1</state>
@@ -725,6 +694,10 @@
         <option>
           <name>IlinkInputFileSlave</name>
           <state>0</state>
+        </option>
+        <option>
+          <name>IlinkOutputFile</name>
+          <state>MagnetometerCalibration.out</state>
         </option>
         <option>
           <name>IlinkDebugInfoEnable</name>
@@ -848,7 +821,7 @@
         </option>
         <option>
           <name>IlinkProgramEntryLabel</name>
-          <state></state>
+          <state>__iar_program_start</state>
         </option>
         <option>
           <name>DoFill</name>
@@ -1021,7 +994,7 @@
         </option>
         <option>
           <name>IlinkTrustzoneImportLibraryOut</name>
-          <state>###Unitialized###</state>
+          <state></state>
         </option>
         <option>
           <name>OILinkExtraOption</name>
@@ -1071,18 +1044,6 @@
           <name>IlinkWrapperFile</name>
           <state></state>
         </option>
-        <option>
-          <name>IlinkProcessor</name>
-          <state>1</state>
-        </option>
-        <option>
-          <name>IlinkFpuProcessor</name>
-          <state>1</state>
-        </option>
-        <option>
-          <name>IlinkSharedSlave</name>
-          <state>0</state>
-        </option>
       </data>
     </settings>
     <settings>
@@ -1107,8 +1068,13 @@
       </data>
     </settings>
     <settings>
-      <name>BUILDACTION</name>
-      <archiveVersion>2</archiveVersion>
+      <name>BILINK</name>
+      <archiveVersion>0</archiveVersion>
+      <data></data>
+    </settings>
+    <settings>
+      <name>Coder</name>
+      <archiveVersion>0</archiveVersion>
       <data></data>
     </settings>
   </configuration>

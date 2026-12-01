@@ -33,6 +33,8 @@ extern "C" {
 
 /* USER CODE END 1 */
 
+#define IMU_MAX   1U
+
 #define USE_CUSTOM_ENV_SENSOR_LPS22DF_0           1U
 
 #define USE_CUSTOM_ENV_SENSOR_SHT40AD1B_0         1U

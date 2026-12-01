@@ -33,6 +33,8 @@ extern "C" {
 
 /* USER CODE END 1 */
 
+#define IMU_MAX   1U
+
 #define USE_CUSTOM_ENV_SENSOR_STHS34PF80_0        1U
 
 #define CUSTOM_STHS34PF80_0_I2C_INIT BSP_I2C1_Init

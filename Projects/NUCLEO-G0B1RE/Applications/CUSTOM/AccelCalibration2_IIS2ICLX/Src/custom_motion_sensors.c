@@ -118,6 +118,7 @@ int32_t CUSTOM_MOTION_SENSOR_Init(uint32_t Instance, uint32_t Functions)
       }
       break;
 #endif /* USE_CUSTOM_MOTION_SENSOR_IIS2ICLX_0 */
+
     default:
       ret = BSP_ERROR_WRONG_PARAM;
       break;

@@ -88,7 +88,6 @@ typedef struct
 #define REQUIRED_DATA  (ACCELEROMETER_SENSOR)
 
 /* Exported variables --------------------------------------------------------*/
-extern volatile uint8_t DataLoggerActive;
 extern volatile uint32_t SensorsEnabled;
 extern volatile uint8_t SensorReadRequest;
 extern uint8_t UseOfflineData;

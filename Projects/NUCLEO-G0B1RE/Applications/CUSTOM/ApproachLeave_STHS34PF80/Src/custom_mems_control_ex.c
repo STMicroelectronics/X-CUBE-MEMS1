@@ -20,6 +20,93 @@
 #include "custom_mems_conf_app.h"
 #include "custom_mems_control_ex.h"
 
+#define BSP_SENSOR_ACC_INSTANCE_NONE  0xFFFFFFFFU
+#define BSP_SENSOR_GYR_INSTANCE_NONE  0xFFFFFFFFU
+
+/**
+  * @brief  Get accelerometer instance
+  * @param  AccInstance Accelerometer instance index
+  * @retval Accelerometer instance
+  */
+static uint32_t BSP_SENSOR_ACC_GetInstance(uint8_t AccInstance)
+{
+  uint32_t instance = BSP_SENSOR_ACC_INSTANCE_NONE;
+
+  switch (AccInstance)
+  {
+    case 0:
+#ifdef CUSTOM_ACC_INSTANCE_0
+      instance = CUSTOM_ACC_INSTANCE_0;
+#endif /* CUSTOM_ACC_INSTANCE_0 */
+      break;
+
+    case 1:
+#ifdef CUSTOM_ACC_INSTANCE_1
+      instance = CUSTOM_ACC_INSTANCE_1;
+#endif /* CUSTOM_ACC_INSTANCE_1 */
+      break;
+
+    case 2:
+#ifdef CUSTOM_ACC_INSTANCE_2
+      instance = CUSTOM_ACC_INSTANCE_2;
+#endif /* CUSTOM_ACC_INSTANCE_2 */
+      break;
+
+    case 3:
+#ifdef CUSTOM_ACC_INSTANCE_3
+      instance = CUSTOM_ACC_INSTANCE_3;
+#endif /* CUSTOM_ACC_INSTANCE_3 */
+      break;
+
+    default:
+      break;
+  }
+
+  return instance;
+}
+
+/**
+  * @brief  Get gyroscope instance
+  * @param  GyrInstance Gyroscope instance index
+  * @retval Gyroscope instance
+  */
+static uint32_t BSP_SENSOR_GYR_GetInstance(uint8_t GyrInstance)
+{
+  uint32_t instance = BSP_SENSOR_GYR_INSTANCE_NONE;
+
+  switch (GyrInstance)
+  {
+    case 0:
+#ifdef CUSTOM_GYR_INSTANCE_0
+      instance = CUSTOM_GYR_INSTANCE_0;
+#endif /* CUSTOM_GYR_INSTANCE_0 */
+      break;
+
+    case 1:
+#ifdef CUSTOM_GYR_INSTANCE_1
+      instance = CUSTOM_GYR_INSTANCE_1;
+#endif /* CUSTOM_GYR_INSTANCE_1 */
+      break;
+
+    case 2:
+#ifdef CUSTOM_GYR_INSTANCE_2
+      instance = CUSTOM_GYR_INSTANCE_2;
+#endif /* CUSTOM_GYR_INSTANCE_2 */
+      break;
+
+    case 3:
+#ifdef CUSTOM_GYR_INSTANCE_3
+      instance = CUSTOM_GYR_INSTANCE_3;
+#endif /* CUSTOM_GYR_INSTANCE_3 */
+      break;
+
+    default:
+      break;
+  }
+
+  return instance;
+}
+
 /**
   * @brief  Get the register value from accelerometer
   * @param  Reg address to be read
@@ -28,17 +115,29 @@
   */
 void BSP_SENSOR_ACC_Read_Register(uint8_t Reg, uint8_t *Data)
 {
+  BSP_SENSOR_ACC_Read_Register_Instance(0U, Reg, Data);
+}
+
+/**
+  * @brief  Get the register value from accelerometer instance
+  * @param  AccInstance Accelerometer instance index
+  * @param  Reg address to be read
+  * @param  Data pointer where the value is written to
+  * @retval None
+  */
+void BSP_SENSOR_ACC_Read_Register_Instance(uint8_t AccInstance, uint8_t Reg, uint8_t *Data)
+{
+  uint32_t instance = BSP_SENSOR_ACC_GetInstance(AccInstance);
+
+  if (instance != BSP_SENSOR_ACC_INSTANCE_NONE)
+  {
 #if (defined BSP_HYBRID_SENSORS)
-#ifdef CUSTOM_ACC_INSTANCE_0
-  (void)CUSTOM_HYBRID_SENSOR_Read_Register(CUSTOM_ACC_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_ACC_INSTANCE_0 */
+    (void)CUSTOM_HYBRID_SENSOR_Read_Register(instance, Reg, Data);
+#elif (defined BSP_MOTION_SENSORS)
+    (void)CUSTOM_MOTION_SENSOR_Read_Register(instance, Reg, Data);
 #else
-#if (defined BSP_MOTION_SENSORS)
-#ifdef CUSTOM_ACC_INSTANCE_0
-  (void)CUSTOM_MOTION_SENSOR_Read_Register(CUSTOM_ACC_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_ACC_INSTANCE_0 */
-#endif /* BSP_MOTION_SENSORS */
 #endif /* BSP_HYBRID_SENSORS */
+  }
 }
 
 /**
@@ -49,11 +148,26 @@ void BSP_SENSOR_ACC_Read_Register(uint8_t Reg, uint8_t *Data)
   */
 void BSP_SENSOR_GYR_Read_Register(uint8_t Reg, uint8_t *Data)
 {
+  BSP_SENSOR_GYR_Read_Register_Instance(0U, Reg, Data);
+}
+
+/**
+  * @brief  Get the register value from gyroscope instance
+  * @param  GyrInstance Gyroscope instance index
+  * @param  Reg address to be read
+  * @param  Data pointer where the value is written to
+  * @retval None
+  */
+void BSP_SENSOR_GYR_Read_Register_Instance(uint8_t GyrInstance, uint8_t Reg, uint8_t *Data)
+{
+  uint32_t instance = BSP_SENSOR_GYR_GetInstance(GyrInstance);
+
+  if (instance != BSP_SENSOR_GYR_INSTANCE_NONE)
+  {
 #if (defined BSP_MOTION_SENSORS)
-#ifdef CUSTOM_GYR_INSTANCE_0
-  (void)CUSTOM_MOTION_SENSOR_Read_Register(CUSTOM_GYR_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_GYR_INSTANCE_0 */
+    (void)CUSTOM_MOTION_SENSOR_Read_Register(instance, Reg, Data);
 #endif /* BSP_MOTION_SENSORS */
+  }
 }
 
 /**
@@ -98,12 +212,11 @@ void BSP_SENSOR_TEMP_Read_Register(uint8_t Reg, uint8_t *Data)
 #ifdef CUSTOM_TEMP_INSTANCE_0
   (void)CUSTOM_HYBRID_SENSOR_Read_Register(CUSTOM_TEMP_INSTANCE_0, Reg, Data);
 #endif /* CUSTOM_TEMP_INSTANCE_0 */
-#else
-#if (defined BSP_ENV_SENSORS)
+#elif (defined BSP_ENV_SENSORS)
 #ifdef CUSTOM_TEMP_INSTANCE_0
   (void)CUSTOM_ENV_SENSOR_Read_Register(CUSTOM_TEMP_INSTANCE_0, Reg, Data);
 #endif /* CUSTOM_TEMP_INSTANCE_0 */
-#endif /* BSP_ENV_SENSORS */
+#else
 #endif /* BSP_HYBRID_SENSORS */
 }
 
@@ -123,43 +236,70 @@ void BSP_SENSOR_HUM_Read_Register(uint8_t Reg, uint8_t *Data)
 }
 
 /**
-  * @brief  Set the register value
+  * @brief  Set the register value in accelerometer
   * @param  Reg address to be read
   * @param  Data value to be written
   * @retval None
   */
 void BSP_SENSOR_ACC_Write_Register(uint8_t Reg, uint8_t Data)
 {
-#if (defined BSP_HYBRID_SENSORS)
-#ifdef CUSTOM_ACC_INSTANCE_0
-  (void)CUSTOM_HYBRID_SENSOR_Write_Register(CUSTOM_ACC_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_ACC_INSTANCE_0 */
-#else
-#if (defined BSP_MOTION_SENSORS)
-#ifdef CUSTOM_ACC_INSTANCE_0
-  (void)CUSTOM_MOTION_SENSOR_Write_Register(CUSTOM_ACC_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_ACC_INSTANCE_0 */
-#endif /* BSP_MOTION_SENSORS */
-#endif /* BSP_HYBRID_SENSORS */
+  BSP_SENSOR_ACC_Write_Register_Instance(0U, Reg, Data);
 }
 
 /**
-  * @brief  Set the register value
+  * @brief  Set the register value in accelerometer instance
+  * @param  AccInstance Accelerometer instance index
+  * @param  Reg address to be read
+  * @param  Data value to be written
+  * @retval None
+  */
+void BSP_SENSOR_ACC_Write_Register_Instance(uint8_t AccInstance, uint8_t Reg, uint8_t Data)
+{
+  uint32_t instance = BSP_SENSOR_ACC_GetInstance(AccInstance);
+
+  if (instance != BSP_SENSOR_ACC_INSTANCE_NONE)
+  {
+#if (defined BSP_HYBRID_SENSORS)
+    (void)CUSTOM_HYBRID_SENSOR_Write_Register(instance, Reg, Data);
+#elif (defined BSP_MOTION_SENSORS)
+    (void)CUSTOM_MOTION_SENSOR_Write_Register(instance, Reg, Data);
+#else
+#endif /* BSP_HYBRID_SENSORS */
+  }
+}
+
+/**
+  * @brief  Set the register value in gyroscope
   * @param  Reg address to be read
   * @param  Data value to be written
   * @retval None
   */
 void BSP_SENSOR_GYR_Write_Register(uint8_t Reg, uint8_t Data)
 {
-#if (defined BSP_MOTION_SENSORS)
-#ifdef CUSTOM_GYR_INSTANCE_0
-  (void)CUSTOM_MOTION_SENSOR_Write_Register(CUSTOM_GYR_INSTANCE_0, Reg, Data);
-#endif /* CUSTOM_GYR_INSTANCE_0 */
-#endif /* BSP_MOTION_SENSORS */
+  BSP_SENSOR_GYR_Write_Register_Instance(0U, Reg, Data);
 }
 
 /**
-  * @brief  Set the register value
+  * @brief  Set the register value in gyroscope instance
+  * @param  GyrInstance Gyroscope instance index
+  * @param  Reg address to be read
+  * @param  Data value to be written
+  * @retval None
+  */
+void BSP_SENSOR_GYR_Write_Register_Instance(uint8_t GyrInstance, uint8_t Reg, uint8_t Data)
+{
+  uint32_t instance = BSP_SENSOR_GYR_GetInstance(GyrInstance);
+
+  if (instance != BSP_SENSOR_GYR_INSTANCE_NONE)
+  {
+#if (defined BSP_MOTION_SENSORS)
+    (void)CUSTOM_MOTION_SENSOR_Write_Register(instance, Reg, Data);
+#endif /* BSP_MOTION_SENSORS */
+  }
+}
+
+/**
+  * @brief  Set the register value in magnetometer
   * @param  Reg address to be read
   * @param  Data value to be written
   * @retval None
@@ -200,12 +340,11 @@ void BSP_SENSOR_TEMP_Write_Register(uint8_t Reg, uint8_t Data)
 #ifdef CUSTOM_TEMP_INSTANCE_0
   (void)CUSTOM_HYBRID_SENSOR_Write_Register(CUSTOM_TEMP_INSTANCE_0, Reg, Data);
 #endif /* CUSTOM_TEMP_INSTANCE_0 */
-#else
-#if (defined BSP_ENV_SENSORS)
+#elif (defined BSP_ENV_SENSORS)
 #ifdef CUSTOM_TEMP_INSTANCE_0
   (void)CUSTOM_ENV_SENSOR_Write_Register(CUSTOM_TEMP_INSTANCE_0, Reg, Data);
 #endif /* CUSTOM_TEMP_INSTANCE_0 */
-#endif /* BSP_ENV_SENSORS */
+#else
 #endif /* BSP_HYBRID_SENSORS */
 }
 
@@ -402,7 +541,7 @@ void BSP_SENSOR_GYR_SetDRDYInt(uint8_t Enable)
 void BSP_ACC_GYR_Read_FSM_Data(uint8_t *Data)
 {
 #if (defined BSP_MOTION_SENSORS)
-#if (defined(CUSTOM_ACC_INSTANCE_0) | defined (CUSTOM_GYR_INSTANCE_0))
+#if (defined(CUSTOM_ACC_INSTANCE_0) || defined (CUSTOM_GYR_INSTANCE_0))
   /*
     Example for LSM6DSOX:
     (void)CUSTOM_MOTION_SENSOR_Write_Register(LSM6DSOX_0, LSM6DSOX_FUNC_CFG_ACCESS, 0x80);
@@ -424,7 +563,7 @@ void BSP_ACC_GYR_Read_FSM_Data(uint8_t *Data)
     (void)CUSTOM_MOTION_SENSOR_Read_Register(LSM6DSOX_0, LSM6DSOX_FSM_OUTS16, &Data[15]);
     (void)CUSTOM_MOTION_SENSOR_Write_Register(LSM6DSOX_0, LSM6DSOX_FUNC_CFG_ACCESS, 0x00);
   */
-#endif /* defined(CUSTOM_ACC_INSTANCE_0) | defined (CUSTOM_GYR_INSTANCE_0 */
+#endif /* defined(CUSTOM_ACC_INSTANCE_0) || defined (CUSTOM_GYR_INSTANCE_0 */
 #endif /* BSP_MOTION_SENSORS */
 }
 
@@ -436,7 +575,7 @@ void BSP_ACC_GYR_Read_FSM_Data(uint8_t *Data)
 void BSP_ACC_GYR_Read_MLC_Data(uint8_t *Data)
 {
 #if (defined BSP_MOTION_SENSORS)
-#if (defined(CUSTOM_ACC_INSTANCE_0) | defined (CUSTOM_GYR_INSTANCE_0))
+#if (defined(CUSTOM_ACC_INSTANCE_0) || defined (CUSTOM_GYR_INSTANCE_0))
   /*
     Example for LSM6DSOX:
     (void)CUSTOM_MOTION_SENSOR_Write_Register(LSM6DSOX_0, LSM6DSOX_FUNC_CFG_ACCESS, 0x80);
@@ -450,7 +589,7 @@ void BSP_ACC_GYR_Read_MLC_Data(uint8_t *Data)
     (void)CUSTOM_MOTION_SENSOR_Read_Register(LSM6DSOX_0, LSM6DSOX_MLC7_SRC, &Data[7]);
     (void)CUSTOM_MOTION_SENSOR_Write_Register(LSM6DSOX_0, LSM6DSOX_FUNC_CFG_ACCESS, 0x00);
   */
-#endif /* defined(CUSTOM_ACC_INSTANCE_0) | defined (CUSTOM_GYR_INSTANCE_0) */
+#endif /* defined(CUSTOM_ACC_INSTANCE_0) || defined (CUSTOM_GYR_INSTANCE_0) */
 #endif /* BSP_MOTION_SENSORS */
 }
 #endif /* CUSTOM_ALGOBUILDER_FW_TEMPLATE */
@@ -586,3 +725,86 @@ void BSP_SENSOR_Gas_Set_Temperature(float Value)
 #endif /* CUSTOM_GAS_INSTANCE_0 */
 }
 #endif /* AIRQUALITY_SGP40_DEMO */
+
+#if (defined FUSIONMULTIIMULITE_2XASM330LHB_DEMO)
+/**
+  * @brief  Get accelerometer sensor orientation
+  * @param  AccInstance Accelerometer instance index
+  * @param  Orientation Pointer to sensor orientation
+  * @retval None
+  */
+void BSP_SENSOR_ACC_GetOrientation(uint8_t AccInstance, char *Orientation)
+{
+  uint32_t instance = BSP_SENSOR_ACC_GetInstance(AccInstance);
+
+#if (defined BSP_MOTION_SENSORS)
+  switch (instance)
+  {
+    case CUSTOM_ACC_INSTANCE_0:
+      Orientation[0] = 's';
+      Orientation[1] = 'e';
+      Orientation[2] = 'u';
+      break;
+
+    case CUSTOM_ACC_INSTANCE_1:
+      Orientation[0] = 'e';
+      Orientation[1] = 's';
+      Orientation[2] = 'd';
+      break;
+
+    default:
+      break;
+  }
+#endif /* defined BSP_MOTION_SENSORS */
+}
+
+/**
+  * @brief  Get gyroscope sensor orientation
+  * @param  GyrInstance Gyroscope instance index
+  * @param  Orientation Pointer to sensor orientation
+  * @retval None
+  */
+void BSP_SENSOR_GYR_GetOrientation(uint8_t GyrInstance, char *Orientation)
+{
+  uint32_t instance = BSP_SENSOR_GYR_GetInstance(GyrInstance);
+
+#if (defined BSP_MOTION_SENSORS)
+  switch (instance)
+  {
+    case CUSTOM_GYR_INSTANCE_0:
+      Orientation[0] = 's';
+      Orientation[1] = 'e';
+      Orientation[2] = 'u';
+      break;
+
+    case CUSTOM_GYR_INSTANCE_1:
+      Orientation[0] = 'e';
+      Orientation[1] = 's';
+      Orientation[2] = 'd';
+      break;
+
+    default:
+      break;
+  }
+#endif /* BSP_MOTION_SENSORS */
+}
+#endif /* FUSIONMULTIIMULITE_2XASM330LHB_DEMO */
+
+#if ((defined ACTIVITYRECOHEARABLE_LSM6DSV16B_DEMO) || \
+     (defined PEDOMETERHEARABLE_LSM6DSV16B_DEMO))
+/**
+  * @brief  Get accelerometer sensor orientation
+  * @param  Orientation Pointer to sensor orientation
+  * @retval None
+  */
+void BSP_SENSOR_ACC_GetOrientation(char *Orientation)
+{
+#if (defined BSP_MOTION_SENSORS)
+#ifdef CUSTOM_ACC_INSTANCE_0
+  Orientation[0] = 'n';
+  Orientation[1] = 'd';
+  Orientation[2] = 'w';
+#endif /* CUSTOM_ACC_INSTANCE_0 */
+#endif /* defined BSP_MOTION_SENSORS */
+}
+#endif /* <APPLICATION>HEARABLE_LSM6DSV16B_DEMO */

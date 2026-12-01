@@ -33,6 +33,8 @@ extern "C" {
 
 /* USER CODE END 1 */
 
+#define IMU_MAX   1U
+
 #define USE_CUSTOM_MOTION_SENSOR_LSM6DSV320X_0    1U
 
 #define CUSTOM_LSM6DSV320X_0_I2C_Init BSP_I2C2_Init

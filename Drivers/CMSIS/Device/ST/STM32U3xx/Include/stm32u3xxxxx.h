@@ -150,7 +150,7 @@ typedef enum
   USB_FS_IRQn                 = 73,     /*!< USB FS global interrupt                                                  */
   CRS_IRQn                    = 74,     /*!< CRS global interrupt                                                     */
 #if $U3_1M5$
-  FMC_IRQn                    = 75,      /*!< FMC global interrupt                                                     */ 
+  FMC_IRQn                    = 75,      /*!< FMC global interrupt                                                     */
 #endif /*$U3_1M5$*/
   OCTOSPI1_IRQn               = 76,     /*!< OctoSPI1 global interrupt                                                */
 #if $U3_2M$ || $U3_1M5$
@@ -220,7 +220,7 @@ typedef enum
 #endif /* $U3_2M$ */
 #if $U3_1M5$
   OCTOSPI2_IRQn               = 120,    /* OCTOSPI global interrupt                                                   */
-#endif/*$U3_1M5$*/ 
+#endif/*$U3_1M5$*/
   PWR_IRQn                    = 123,    /*!< PWR non-secure interrupt                                                 */
   PWR_S_IRQn                  = 124     /*!< PWR secure interrupt                                                     */
 } IRQn_Type;
@@ -466,7 +466,7 @@ typedef struct
   __IO uint32_t SR;               /*!< Debug MCU status register,                           Address offset: 0xFC */
   __IO uint32_t DGB_AUTH_HOST;    /*!< Debug MCU debug host authentication register,        Address offset: 0x100 */
   __IO uint32_t DGB_AUTH_DEVICE;  /*!< Debug MCU debug device authentication register,      Address offset: 0x104 */
-       uint32_t RESERVED3[946];    /*!< Reserved,                                               0x108 - 0xFD0 */  
+       uint32_t RESERVED3[946];    /*!< Reserved,                                               0x108 - 0xFD0 */
   __IO uint32_t PIDR4;            /*!< Debug MCU CoreSight peripheral identity register 4,  Address offset: 0xFD0 */
   __IO uint32_t PIDR0;            /*!< Debug MCU CoreSight peripheral identity register 0,  Address offset: 0xFE0 */
   __IO uint32_t PIDR1;            /*!< Debug MCU CoreSight peripheral identity register 1,  Address offset: 0xFE4 */
@@ -643,14 +643,18 @@ typedef struct
 #if !$U3_512K$
   __IO uint32_t SECBB1R3;         /*!< FLASH secure block-based bank 1 register 3,     Address offset: 0x88 */
   __IO uint32_t SECBB1R4;         /*!< FLASH secure block-based bank 1 register 4,     Address offset: 0x8C */
-#if $U3_2M$
+#if $U3_2M$ ||  $U3_1M5$
   __IO uint32_t SECBB1R5;         /*!< FLASH secure block-based bank 1 register 5,     Address offset: 0x90 */
   __IO uint32_t SECBB1R6;         /*!< FLASH secure block-based bank 1 register 6,     Address offset: 0x94 */
+#if !$U3_1M5$
   __IO uint32_t SECBB1R7;         /*!< FLASH secure block-based bank 1 register 7,     Address offset: 0x98 */
   __IO uint32_t SECBB1R8;         /*!< FLASH secure block-based bank 1 register 8,     Address offset: 0x9C */
 #else
+       uint32_t RESERVED5[2];     /*!< Reserved,                                       Address offset: 0x98-0x9C */
+#endif /* $U3_1M5$ */
+#else
        uint32_t RESERVED5[4];     /*!< Reserved,                                       Address offset: 0x90-0x9C */
-#endif /* $U3_2M$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 #else
        uint32_t RESERVED5[6];     /*!< Reserved,                                       Address offset: 0x88-0x9C */
 #endif /* !$U3_512K$ */
@@ -659,14 +663,18 @@ typedef struct
 #if !$U3_512K$
   __IO uint32_t SECBB2R3;         /*!< FLASH secure block-based bank 2 register 3,     Address offset: 0xA8 */
   __IO uint32_t SECBB2R4;         /*!< FLASH secure block-based bank 2 register 4,     Address offset: 0xAC */
-#if $U3_2M$
+#if $U3_2M$ || $U3_1M5$
   __IO uint32_t SECBB2R5;         /*!< FLASH secure block-based bank 2 register 5,     Address offset: 0xB0 */
   __IO uint32_t SECBB2R6;         /*!< FLASH secure block-based bank 2 register 6,     Address offset: 0xB4 */
+#if !$U3_1M5$
   __IO uint32_t SECBB2R7;         /*!< FLASH secure block-based bank 2 register 7,     Address offset: 0xB8 */
   __IO uint32_t SECBB2R8;         /*!< FLASH secure block-based bank 2 register 8,     Address offset: 0xBC */
 #else
+       uint32_t RESERVED6[2];     /*!< Reserved,                                       Address offset: 0xB8-0xBC */
+#endif /* $U3_1M5$ */
+#else
        uint32_t RESERVED6[4];     /*!< Reserved,                                       Address offset: 0xB0-0xBC */
-#endif /* $U3_2M$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 #else
        uint32_t RESERVED6[6];     /*!< Reserved,                                       Address offset: 0xA8-0xBC */
 #endif /* !$U3_512K$ */
@@ -679,14 +687,18 @@ typedef struct
 #if !$U3_512K$
   __IO uint32_t PRIVBB1R3;        /*!< FLASH privilege block-based bank 1 register 3,  Address offset: 0xD8 */
   __IO uint32_t PRIVBB1R4;        /*!< FLASH privilege block-based bank 1 register 4,  Address offset: 0xDC */
-#if $U3_2M$
+#if $U3_2M$ || $U3_1M5$
   __IO uint32_t PRIVBB1R5;        /*!< FLASH privilege block-based bank 1 register 5,  Address offset: 0xE0 */
   __IO uint32_t PRIVBB1R6;        /*!< FLASH privilege block-based bank 1 register 6,  Address offset: 0xE4 */
+#if !$U3_1M5$
   __IO uint32_t PRIVBB1R7;        /*!< FLASH privilege block-based bank 1 register 7,  Address offset: 0xE8 */
   __IO uint32_t PRIVBB1R8;        /*!< FLASH privilege block-based bank 1 register 8,  Address offset: 0xEC */
 #else
+       uint32_t RESERVED8[2];     /*!< Reserved,                                       Address offset: 0xE8-0xEC */
+#endif /* $U3_1M5$ */
+#else
        uint32_t RESERVED8[4];     /*!< Reserved,                                       Address offset: 0xE0-0xEC */
-#endif /* $U3_2M$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 #else
        uint32_t RESERVED8[6];     /*!< Reserved,                                       Address offset: 0xD8-0xEC */
 #endif /* !$U3_512K$ */
@@ -695,14 +707,18 @@ typedef struct
 #if !$U3_512K$
   __IO uint32_t PRIVBB2R3;        /*!< FLASH privilege block-based bank 2 register 3,  Address offset: 0xF8 */
   __IO uint32_t PRIVBB2R4;        /*!< FLASH privilege block-based bank 2 register 4,  Address offset: 0xFC */
-#if $U3_2M$
+#if $U3_2M$ || $U3_1M5$
   __IO uint32_t PRIVBB2R5;        /*!< FLASH privilege block-based bank 2 register 5,  Address offset: 0x100 */
   __IO uint32_t PRIVBB2R6;        /*!< FLASH privilege block-based bank 2 register 6,  Address offset: 0x104 */
+#if !$U3_1M5$
   __IO uint32_t PRIVBB2R7;        /*!< FLASH privilege block-based bank 2 register 7,  Address offset: 0x108 */
   __IO uint32_t PRIVBB2R8;        /*!< FLASH privilege block-based bank 2 register 8,  Address offset: 0x10C */
 #else
+       uint32_t RESERVED9[2];     /*!< Reserved,                                       Address offset: 0x108-0x10C */
+#endif /* $U3_1M5$ */
+#else
        uint32_t RESERVED9[4];     /*!< Reserved,                                       Address offset: 0x100-0x10C */
-#endif /* $U3_2M$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 #else
        uint32_t RESERVED9[6];     /*!< Reserved,                                       Address offset: 0xF8-0x10C */
 #endif /* !$U3_512K$ */
@@ -717,6 +733,35 @@ typedef struct
   __IO uint32_t OEMKEYSR;         /*!< FLASH OEM key status register,                  Address offset: 0x130 */
 } FLASH_TypeDef;
 
+#if $U3_1M5$
+/**
+  * @brief GFXPAND Graphic Decompressor and Scaler
+  */
+typedef struct
+{
+  __IO uint32_t CR;          /*!< Control register,                                   Address offset: 0x000 */
+  uint32_t RESERVED0[3];     /*!< Reserved,                                           Address offset: 0x004-0x00C */
+  __IO uint32_t ISR;         /*!< Interrupt and status register,                      Address offset: 0x010 */
+  __IO uint32_t IER;         /*!< Interrupt enable register,                          Address offset: 0x014 */
+  __IO uint32_t IFCR;        /*!< Interrupt flag clear register,                      Address offset: 0x018 */
+  uint32_t RESERVED1;        /*!< Reserved,                                           Address offset: 0x01C */
+  __IO uint32_t ICFGR;       /*!< Input configuration register,                       Address offset: 0x020 */
+  __IO uint32_t IHWR;        /*!< Image height and width register,                    Address offset: 0x024 */
+  uint32_t RESERVED2[2];     /*!< Reserved,                                           Address offset: 0x028-0x02C */
+  __IO uint32_t HSR;         /*!< Horizontal skip register (crop),                    Address offset: 0x030 */
+  __IO uint32_t VSR;         /*!< Vertical skip register (crop),                      Address offset: 0x034 */
+  uint32_t RESERVED3[2];     /*!< Reserved,                                           Address offset: 0x038-0x03C */
+  __IO uint32_t SSR;         /*!< Scaler step register (HSTEP, VSTEP),                Address offset: 0x040 */
+  __IO uint32_t SPR;         /*!< Scaler phase register (HPHASE, VPHASE),             Address offset: 0x044 */
+  uint32_t RESERVED4[2];     /*!< Reserved,                                           Address offset: 0x048-0x04C */
+  __IO uint32_t OCFGR;       /*!< Output configuration register,                      Address offset: 0x050 */
+  uint32_t RESERVED5[3];     /*!< Reserved,                                           Address offset: 0x054-0x05C */
+  __IO uint32_t IDR;         /*!< Input data FIFO register,                           Address offset: 0x060 */
+  __IO uint32_t ODR;         /*!< Output data FIFO register,                          Address offset: 0x064 */
+  uint32_t RESERVED6[38];    /*!< Reserved,                                           Address offset: 0x068-0x0FC */
+  __IO uint32_t CLUT[64];    /*!< Color Look-Up Table entries (64 x 32-bit),          Address offset: 0x100 - 0x1FC */
+} GFXPAND_TypeDef;
+#endif /* $U3_1M5$ */
 /**
   * @brief General Purpose I/O
   */
@@ -1262,7 +1307,10 @@ typedef struct
   __IO uint32_t SR;               /*!< RNG status register,                      Address offset: 0x04 */
   __IO uint32_t DR;               /*!< RNG data register,                        Address offset: 0x08 */
   __IO uint32_t NSCR;             /*!< RNG noise source control register,        Address offset: 0x0C */
-  __IO uint32_t HTCR;             /*!< RNG health test configuration register,   Address offset: 0x10 */
+  __IO uint32_t HTCR[4];         /*!< RNG health test configuration register,    Address offset: 0x10-0x1C */
+  __IO uint32_t HTSR[2];         /*!< RNG health test status register,           Address offset: 0x20-0x24 */
+       uint32_t RESERVED1[2];    /*!< Reserved,                                  Address offset: 0x28-0x2C */
+  __IO uint32_t NSMR;            /*!< RNG health test status register,           Address offset: 0x30      */
 } RNG_TypeDef;
 
 /**
@@ -1695,7 +1743,7 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #if !$U3_512K$ && !$U3_256K$ && !$U3_1M5$
 #define SRAM2_BASE_NS                   0x20030000UL  /*!< SRAM2 non-secure base address        */
 #elif $U3_256K$
-#define SRAM2_BASE_NS                   0x20040000UL  /*!< SRAM2 non-secure base address        */
+#define SRAM2_BASE_NS                   0x20004000UL  /*!< SRAM2 non-secure base address        */
 #elif $U3_1M5$
 #define SRAM2_BASE_NS                   0x20018000UL  /*!< SRAM2 non-secure base address        */
 #else
@@ -1739,7 +1787,7 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #elif $U3_1M5$
 #define FLASH_SIZE                      ((((*((uint16_t *)FLASHSIZE_BASE)) == 0xFFFFU)) ? 0x180000U : \
                                          ((((*((uint16_t *)FLASHSIZE_BASE)) == 0x0000U)) ? 0x180000U : \
-                                           (((uint32_t)(*((uint16_t *)FLASHSIZE_BASE)) & (0xFFFFU)) << 10U)))                                           
+                                           (((uint32_t)(*((uint16_t *)FLASHSIZE_BASE)) & (0xFFFFU)) << 10U)))
 #else /* $U3_2M$ */
 #define FLASH_SIZE                      ((((*((uint16_t *)FLASHSIZE_BASE)) == 0xFFFFU)) ? 0x100000U : \
                                          ((((*((uint16_t *)FLASHSIZE_BASE)) == 0x0000U)) ? 0x100000U : \
@@ -1919,7 +1967,9 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #if !$U3_256K$
 #define ADC2_BASE_NS                    (AHB2PERIPH_BASE_NS + 0x00008100UL)
 #endif /*!$U3_256K$*/
-#if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON_BASE_NS             (AHB2PERIPH_BASE_NS + 0x00008300UL)
+#else
 #define ADC12_COMMON_BASE_NS            (AHB2PERIPH_BASE_NS + 0x00008300UL)
 #endif /*!$U3_256K$*/
 #define DAC1_BASE_NS                    (AHB2PERIPH_BASE_NS + 0x00008400UL)
@@ -1943,21 +1993,29 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #define SDMMC1_BASE_NS                  (AHB2PERIPH_BASE_NS + 0x000A8000UL)
 #define DLYB_SDMMC1_BASE_NS             (AHB2PERIPH_BASE_NS + 0x000A8400UL)
 #endif /* !$U3_512K$ && !$U3_256K$ */
+#if $U3_1M5$
+#define GFXPAND1_BASE_NS                (AHB2PERIPH_BASE_NS + 0x000B3400UL)
+#endif /* $U3_1M5$ */
 #define DLYB_OCTOSPI1_BASE_NS           (AHB2PERIPH_BASE_NS + 0x000AF000UL)
 #define OCTOSPI1_R_BASE_NS              (AHB2PERIPH_BASE_NS + 0x000B1400UL)
+#if $U3_1M5$
+#define OCTOSPI2_R_BASE_NS              (AHB2PERIPH_BASE_NS + 0x000B2400UL)
+#endif /* $U3_1M5$ */
 
 #if defined(CPU_IN_SECURE_STATE)
 /*!< Flash, Peripheral and internal SRAMs base addresses - secure */
 #define FLASH_BASE_S                    0x0C000000UL  /*!< FLASH secure base address        */
 #define SYSTEM_FLASH_BASE_S             0x0FF80000UL  /*!< System FLASH secure base address */
 #define SRAM1_BASE_S                    0x30000000UL  /*!< SRAM1 secure base address        */
-#if !$U3_512K$ && !$U3_1M5$
+#if !$U3_512K$ && !$U3_256K$ && !$U3_1M5$
 #define SRAM2_BASE_S                    0x30030000UL  /*!< SRAM2 secure base address        */
+#elif $U3_256K$
+#define SRAM2_BASE_S                    0x30004000UL  /*!< SRAM2 secure base address        */
 #elif $U3_1M5$
 #define SRAM2_BASE_S                    0x30018000UL  /*!< SRAM2 secure base address        */
 #else
 #define SRAM2_BASE_S                    0x30020000UL  /*!< SRAM2 secure base address        */
-#endif /* !$U3_512K$ */
+#endif /* !$U3_512K$ && !$U3_256K$ && !$U3_1M5$*/
 #if $U3_2M$
 #define SRAM3_BASE_S                    0x30040000UL  /*!< SRAM3 secure base address        */
 #define SRAM4_BASE_S                    0x30090000UL  /*!< SRAM4 secure base address        */
@@ -2122,7 +2180,9 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #if !$U3_256K$
 #define ADC2_BASE_S                     (AHB2PERIPH_BASE_S + 0x00008100UL)
 #endif /*!$U3_256K$*/
-#if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON_BASE_S              (AHB2PERIPH_BASE_S + 0x00008300UL)
+#else
 #define ADC12_COMMON_BASE_S             (AHB2PERIPH_BASE_S + 0x00008300UL)
 #endif /*!$U3_256K$*/
 #define DAC1_BASE_S                     (AHB2PERIPH_BASE_S + 0x00008400UL)
@@ -2146,8 +2206,14 @@ typedef  XSPIM_TypeDef OCTOSPIM_TypeDef;
 #define SDMMC1_BASE_S                   (AHB2PERIPH_BASE_S + 0x000A8000UL)
 #define DLYB_SDMMC1_BASE_S              (AHB2PERIPH_BASE_S + 0x000A8400UL)
 #endif /* !$U3_512K$ && !$U3_256K$*/
+#if $U3_1M5$
+#define GFXPAND1_BASE_S                 (AHB2PERIPH_BASE_S + 0x000B3400UL)
+#endif /* $U3_1M5$ */
 #define DLYB_OCTOSPI1_BASE_S            (AHB2PERIPH_BASE_S + 0x000AF000UL)
 #define OCTOSPI1_R_BASE_S               (AHB2PERIPH_BASE_S + 0x000B1400UL)
+#if $U3_1M5$
+#define OCTOSPI2_R_BASE_S               (AHB2PERIPH_BASE_S + 0x000B2400UL)
+#endif /* $U3_1M5$ */
 #endif /* CPU_IN_SECURE_STATE */
 
 /*!< External memories base addresses - Not aliased */
@@ -2271,7 +2337,9 @@ typedef struct
 /** @addtogroup STM32U3xx_Peripheral_declaration
   * @{
   */
- #if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON_NS                  ((ADC_Common_TypeDef *) ADC1_COMMON_BASE_NS)
+#else
 #define ADC12_COMMON_NS                 ((ADC_Common_TypeDef *) ADC12_COMMON_BASE_NS)
 #endif /*!$U3_256K$*/
 #define ADC1_NS                         ((ADC_TypeDef *) ADC1_BASE_NS)
@@ -2282,7 +2350,7 @@ typedef struct
 #define ADF1_NS                         ((MDF_TypeDef *) ADF1_BASE_NS)
 #define ADF1_Filter0_NS                 ((MDF_Filter_TypeDef*) ADF1_Filter0_BASE_NS)
 #endif /* !$U3_512K$ */
-#if $U3_CRYPTO$ 
+#if $U3_CRYPTO$
 #define AES_NS                          ((AES_TypeDef *) AES_BASE_NS)
 #if !$U3_256K$
 #define CCB_NS                          ((CCB_TypeDef *) CCB_BASE_NS)
@@ -2368,7 +2436,13 @@ typedef struct
 #define LPTIM3_NS                       ((LPTIM_TypeDef *) LPTIM3_BASE_NS)
 #define LPTIM4_NS                       ((LPTIM_TypeDef *) LPTIM4_BASE_NS)
 #define LPUART1_NS                      ((USART_TypeDef *) LPUART1_BASE_NS)
+#if $U3_1M5$
+#define GFXPAND1_NS                     ((GFXPAND_TypeDef *) GFXPAND1_BASE_NS)
+#endif /* $U3_1M5$ */
 #define OCTOSPI1_NS                     ((OCTOSPI_TypeDef *) OCTOSPI1_R_BASE_NS)
+#if $U3_1M5$
+#define OCTOSPI2_NS                     ((OCTOSPI_TypeDef *) OCTOSPI2_R_BASE_NS)
+#endif /* $U3_1M5$ */
 #define OPAMP1_NS                       ((OPAMP_TypeDef *) OPAMP1_BASE_NS)
 #define OPAMP2_NS                       ((OPAMP_TypeDef *) OPAMP2_BASE_NS)
 #define OPAMP12_COMMON_NS               ((OPAMP_Common_TypeDef *) OPAMP1_BASE_NS)
@@ -2441,7 +2515,9 @@ typedef struct
 #define DBGMCU                          ((DBGMCU_TypeDef *) DBGMCU_BASE)
 
 #if defined (CPU_IN_SECURE_STATE)
-#if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON_S                   ((ADC_Common_TypeDef *) ADC1_COMMON_BASE_S)
+#else
 #define ADC12_COMMON_S                  ((ADC_Common_TypeDef *) ADC12_COMMON_BASE_S)
 #endif /*!$U3_256K$*/
 #define ADC1_S                          ((ADC_TypeDef *) ADC1_BASE_S)
@@ -2539,7 +2615,13 @@ typedef struct
 #define LPTIM3_S                        ((LPTIM_TypeDef *) LPTIM3_BASE_S)
 #define LPTIM4_S                        ((LPTIM_TypeDef *) LPTIM4_BASE_S)
 #define LPUART1_S                       ((USART_TypeDef *) LPUART1_BASE_S)
+#if $U3_1M5$
+#define GFXPAND1_S                      ((GFXPAND_TypeDef *) GFXPAND1_BASE_S)
+#endif /* $U3_1M5$ */
 #define OCTOSPI1_S                      ((OCTOSPI_TypeDef *) OCTOSPI1_R_BASE_S)
+#if $U3_1M5$
+#define OCTOSPI2_S                      ((OCTOSPI_TypeDef *) OCTOSPI2_R_BASE_S)
+#endif /* $U3_1M5$ */
 #define OPAMP1_S                        ((OPAMP_TypeDef *) OPAMP1_BASE_S)
 #define OPAMP2_S                        ((OPAMP_TypeDef *) OPAMP2_BASE_S)
 #define OPAMP12_COMMON_S                ((OPAMP_Common_TypeDef *) OPAMP1_BASE_S)
@@ -2619,7 +2701,10 @@ typedef struct
 #endif /* $U3_2M$  || $U3_1M5$*/
 
 /*!< Instance aliases and base addresses for Secure peripherals */
-#if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON                     ADC1_COMMON_S
+#define ADC1_COMMON_BASE                ADC1_COMMON_BASE_S
+#else
 #define ADC12_COMMON                    ADC12_COMMON_S
 #define ADC12_COMMON_BASE               ADC12_COMMON_BASE_S
 #endif /*!$U3_256K$*/
@@ -2781,8 +2866,16 @@ typedef struct
 #define LPTIM4_BASE                     LPTIM4_BASE_S
 #define LPUART1                         LPUART1_S
 #define LPUART1_BASE                    LPUART1_BASE_S
+#if $U3_1M5$
+#define GFXPAND1                        GFXPAND1_S
+#define GFXPAND1_BASE                   GFXPAND1_BASE_S
+#endif /* $U3_1M5$ */
 #define OCTOSPI1                        OCTOSPI1_S
 #define OCTOSPI1_R_BASE                 OCTOSPI1_R_BASE_S
+#if $U3_1M5$
+#define OCTOSPI2                        OCTOSPI2_S
+#define OCTOSPI2_R_BASE                 OCTOSPI2_R_BASE_S
+#endif /* $U3_1M5$ */
 #define OPAMP1                          OPAMP1_S
 #define OPAMP1_BASE                     OPAMP1_BASE_S
 #define OPAMP2                          OPAMP2_S
@@ -2907,7 +3000,10 @@ typedef struct
 #endif /* $U3_2M$ || $U3_1M5$ */
 
 /*!< Instance aliases and base addresses for Secure peripherals */
-#if !$U3_256K$
+#if $U3_256K$
+#define ADC1_COMMON                     ADC1_COMMON_NS
+#define ADC1_COMMON_BASE                ADC1_COMMON_BASE_NS
+#else
 #define ADC12_COMMON                    ADC12_COMMON_NS
 #define ADC12_COMMON_BASE               ADC12_COMMON_BASE_NS
 #endif /*!$U3_256K$*/
@@ -3067,8 +3163,15 @@ typedef struct
 #define LPTIM4_BASE                     LPTIM4_BASE_NS
 #define LPUART1                         LPUART1_NS
 #define LPUART1_BASE                    LPUART1_BASE_NS
+#if $U3_1M5$
+#define GFXPAND1                        GFXPAND1_NS
+#define GFXPAND1_BASE                   GFXPAND1_BASE_NS
+#endif /* $U3_1M5$ */
 #define OCTOSPI1                        OCTOSPI1_NS
 #define OCTOSPI1_R_BASE                 OCTOSPI1_R_BASE_NS
+#if $U3_1M5$
+#define OCTOSPI2_R_BASE                 OCTOSPI2_R_BASE_NS
+#endif /* $U3_1M5$ */
 #define OPAMP1                          OPAMP1_NS
 #define OPAMP1_BASE                     OPAMP1_BASE_NS
 #define OPAMP2                          OPAMP2_NS
@@ -4866,9 +4969,9 @@ typedef struct
 /*                                                                            */
 /******************************************************************************/
 
-#if $U3_2M$ || $U3_512K$
+#if $U3_2M$ || $U3_1M5$ || $U3_512K$
 /* Specific device feature definitions */
-#define  HW_SANITY_CHECK_SUPPORT         /*!< CCB feature available only on specific devices: HW Sanity check is available on U3 2M devices */
+#define  HW_SANITY_CHECK_SUPPORT         /*!< CCB feature available only on specific devices: HW Sanity check is available on U3 512K, 1.5M and 2M devices */
 
 #else
 /* Specific device feature definitions */
@@ -7944,6 +8047,8 @@ typedef struct
 #define FLASH_WRP1BR_STRT_Msk               (0xFFUL << FLASH_WRP1BR_STRT_Pos)       /*!< 0x000000FF */
 #elif $U3_512K$
 #define FLASH_WRP1BR_STRT_Msk               (0x3FUL << FLASH_WRP1BR_STRT_Pos)       /*!< 0x0000003F */
+#elif $U3_256K$
+#define FLASH_WRP1BR_STRT_Msk               (0x1FUL << FLASH_WRP1BR_STRT_Pos)       /*!< 0x0000001F */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_WRP1BR_STRT_Msk               (0x7FUL << FLASH_WRP1BR_STRT_Pos)       /*!< 0x0000007F */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -7953,6 +8058,8 @@ typedef struct
 #define FLASH_WRP1BR_END_Msk                (0xFFUL << FLASH_WRP1BR_END_Pos)        /*!< 0x00FF0000 */
 #elif $U3_512K$
 #define FLASH_WRP1BR_END_Msk                (0x3FUL << FLASH_WRP1BR_END_Pos)        /*!< 0x003F0000 */
+#elif $U3_256K$
+#define FLASH_WRP1BR_END_Msk                (0x1FUL << FLASH_WRP1BR_END_Pos)        /*!< 0x001F0000 */
 #else /* $U3_2M$  || $U3_1M5$*/
 #define FLASH_WRP1BR_END_Msk                (0x7FUL << FLASH_WRP1BR_END_Pos)        /*!< 0x007F0000 */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -7967,6 +8074,8 @@ typedef struct
 #define FLASH_SECWM2R1_SECWM2_STRT_Msk      (0xFFUL << FLASH_SECWM2R1_SECWM2_STRT_Pos) /*!< 0x000000FF */
 #elif $U3_512K$
 #define FLASH_SECWM2R1_SECWM2_STRT_Msk      (0x3FUL << FLASH_SECWM2R1_SECWM2_STRT_Pos) /*!< 0x0000003F */
+#elif $U3_256K$
+#define FLASH_SECWM2R1_SECWM2_STRT_Msk      (0x1FUL << FLASH_SECWM2R1_SECWM2_STRT_Pos) /*!< 0x0000001F */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_SECWM2R1_SECWM2_STRT_Msk      (0x7FUL << FLASH_SECWM2R1_SECWM2_STRT_Pos) /*!< 0x0000007F */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -7976,6 +8085,8 @@ typedef struct
 #define FLASH_SECWM2R1_SECWM2_END_Msk       (0xFFUL << FLASH_SECWM2R1_SECWM2_END_Pos)  /*!< 0x00FF0000 */
 #elif $U3_512K$
 #define FLASH_SECWM2R1_SECWM2_END_Msk       (0x3FUL << FLASH_SECWM2R1_SECWM2_END_Pos)  /*!< 0x003F0000 */
+#elif $U3_256K$
+#define FLASH_SECWM2R1_SECWM2_END_Msk       (0x1FUL << FLASH_SECWM2R1_SECWM2_END_Pos)  /*!< 0x001F0000 */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_SECWM2R1_SECWM2_END_Msk       (0x7FUL << FLASH_SECWM2R1_SECWM2_END_Pos)  /*!< 0x007F0000 */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -7987,6 +8098,8 @@ typedef struct
 #define FLASH_SECWM2R2_HDP2_END_Msk         (0xFFUL << FLASH_SECWM2R2_HDP2_END_Pos) /*!< 0x00FF0000 */
 #elif $U3_512K$
 #define FLASH_SECWM2R2_HDP2_END_Msk         (0x3FUL << FLASH_SECWM2R2_HDP2_END_Pos) /*!< 0x003F0000 */
+#elif $U3_256K$
+#define FLASH_SECWM2R2_HDP2_END_Msk         (0x1FUL << FLASH_SECWM2R2_HDP2_END_Pos) /*!< 0x001F0000 */
 #else /* $U3_2M$ */
 #define FLASH_SECWM2R2_HDP2_END_Msk         (0x7FUL << FLASH_SECWM2R2_HDP2_END_Pos) /*!< 0x007F0000 */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -8001,6 +8114,8 @@ typedef struct
 #define FLASH_WRP2AR_STRT_Msk               (0xFFUL << FLASH_WRP2AR_STRT_Pos)       /*!< 0x000000FF */
 #elif $U3_512K$
 #define FLASH_WRP2AR_STRT_Msk               (0x3FUL << FLASH_WRP2AR_STRT_Pos)       /*!< 0x0000003F */
+#elif $U3_256K$
+#define FLASH_WRP2AR_STRT_Msk               (0x1FUL << FLASH_WRP2AR_STRT_Pos)       /*!< 0x0000001F */
 #else /* $U3_2M$ */
 #define FLASH_WRP2AR_STRT_Msk               (0x7FUL << FLASH_WRP2AR_STRT_Pos)       /*!< 0x0000007F */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -8010,6 +8125,8 @@ typedef struct
 #define FLASH_WRP2AR_END_Msk                (0xFFUL << FLASH_WRP2AR_END_Pos)        /*!< 0x00FF0000 */
 #elif $U3_512K$
 #define FLASH_WRP2AR_END_Msk                (0x3FUL << FLASH_WRP2AR_END_Pos)        /*!< 0x003F0000 */
+#elif $U3_256K$
+#define FLASH_WRP2AR_END_Msk                (0x1FUL << FLASH_WRP2AR_END_Pos)        /*!< 0x001F0000 */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_WRP2AR_END_Msk                (0x7FUL << FLASH_WRP2AR_END_Pos)        /*!< 0x007F0000 */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -8024,6 +8141,8 @@ typedef struct
 #define FLASH_WRP2BR_STRT_Msk               (0xFFUL << FLASH_WRP2BR_STRT_Pos)       /*!< 0x000000FF */
 #elif $U3_512K$
 #define FLASH_WRP2BR_STRT_Msk               (0x3FUL << FLASH_WRP2BR_STRT_Pos)       /*!< 0x0000003F */
+#elif $U3_256K$
+#define FLASH_WRP2BR_STRT_Msk               (0x1FUL << FLASH_WRP2BR_STRT_Pos)       /*!< 0x0000001F */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_WRP2BR_STRT_Msk               (0x7FUL << FLASH_WRP2BR_STRT_Pos)       /*!< 0x0000007F */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -8033,6 +8152,8 @@ typedef struct
 #define FLASH_WRP2BR_END_Msk                (0xFFUL << FLASH_WRP2BR_END_Pos)        /*!< 0x00FF0000 */
 #elif $U3_512K$
 #define FLASH_WRP2BR_END_Msk                (0x3FUL << FLASH_WRP2BR_END_Pos)        /*!< 0x003F0000 */
+#elif $U3_256K$
+#define FLASH_WRP2BR_END_Msk                (0x1FUL << FLASH_WRP2BR_END_Pos)        /*!< 0x001F0000 */
 #else /* $U3_2M$ || $U3_1M5$ */
 #define FLASH_WRP2BR_END_Msk                (0x7FUL << FLASH_WRP2BR_END_Pos)        /*!< 0x007F0000 */
 #endif /* $U3_2M$ || $U3_1M5$ */
@@ -8139,6 +8260,7 @@ typedef struct
 #define FLASH_SECBB1R1_SEC31_Msk                  (0x1UL << FLASH_SECBB1R1_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB1R1_SEC31                      FLASH_SECBB1R1_SEC31_Msk                      /*!< Page 31 in bank 1 block-based secure */
 
+#if !$U3_256K$
 /*******************  Bit definition for FLASH_SECBB1R2 register  ******************/
 #define FLASH_SECBB1R2_SEC0_Pos                   (0UL)
 #define FLASH_SECBB1R2_SEC0_Msk                   (0x1UL << FLASH_SECBB1R2_SEC0_Pos)            /*!< 0x00000001 */
@@ -8236,8 +8358,9 @@ typedef struct
 #define FLASH_SECBB1R2_SEC31_Pos                  (31UL)
 #define FLASH_SECBB1R2_SEC31_Msk                  (0x1UL << FLASH_SECBB1R2_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB1R2_SEC31                      FLASH_SECBB1R2_SEC31_Msk                      /*!< Page 63 in bank 1 block-based secure */
+#endif /* !$U3_256K$ */
 
-#if !$U3_512K$
+#if !$U3_512K$ && !$U3_256K$
 /*******************  Bit definition for FLASH_SECBB1R3 register  ******************/
 #define FLASH_SECBB1R3_SEC0_Pos                   (0UL)
 #define FLASH_SECBB1R3_SEC0_Msk                   (0x1UL << FLASH_SECBB1R3_SEC0_Pos)            /*!< 0x00000001 */
@@ -8434,8 +8557,8 @@ typedef struct
 #define FLASH_SECBB1R4_SEC31_Msk                  (0x1UL << FLASH_SECBB1R4_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB1R4_SEC31                      FLASH_SECBB1R4_SEC31_Msk                      /*!< Page 127 in bank 1 block-based secure */
 
-#endif /* $U3_512K$ */
-#if $U3_2M$
+#endif /* $U3_512K$ && !$U3_256K$ */
+#if $U3_2M$ ||  $U3_1M5$
 /*******************  Bit definition for FLASH_SECBB1R5 register  ******************/
 #define FLASH_SECBB1R5_SEC0_Pos                   (0UL)
 #define FLASH_SECBB1R5_SEC0_Msk                   (0x1UL << FLASH_SECBB1R5_SEC0_Pos)            /*!< 0x00000001 */
@@ -8632,6 +8755,7 @@ typedef struct
 #define FLASH_SECBB1R6_SEC31_Msk                  (0x1UL << FLASH_SECBB1R6_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB1R6_SEC31                      FLASH_SECBB1R6_SEC31_Msk                      /*!< Page 127 in bank 1 block-based secure */
 
+#if !$U3_1M5$
 /*******************  Bit definition for FLASH_SECBB1R7 register  ******************/
 #define FLASH_SECBB1R7_SEC0_Pos                   (0UL)
 #define FLASH_SECBB1R7_SEC0_Msk                   (0x1UL << FLASH_SECBB1R7_SEC0_Pos)            /*!< 0x00000001 */
@@ -8828,7 +8952,8 @@ typedef struct
 #define FLASH_SECBB1R8_SEC31_Msk                  (0x1UL << FLASH_SECBB1R8_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB1R8_SEC31                      FLASH_SECBB1R8_SEC31_Msk                      /*!< Page 127 in bank 1 block-based secure */
 
-#endif /* $U3_2M$ */
+#endif /* $U3_1M5$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 /*******************  Bit definition for FLASH_SECBB2R1 register  ******************/
 #define FLASH_SECBB2R1_SEC0_Pos                   (0UL)
 #define FLASH_SECBB2R1_SEC0_Msk                   (0x1UL << FLASH_SECBB2R1_SEC0_Pos)            /*!< 0x00000001 */
@@ -8927,6 +9052,7 @@ typedef struct
 #define FLASH_SECBB2R1_SEC31_Msk                  (0x1UL << FLASH_SECBB2R1_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB2R1_SEC31                      FLASH_SECBB2R1_SEC31_Msk                      /*!< Page 31 in bank 2 block-based secure */
 
+#if !$U3_256K$
 /*******************  Bit definition for FLASH_SECBB2R2 register  ******************/
 #define FLASH_SECBB2R2_SEC0_Pos                   (0UL)
 #define FLASH_SECBB2R2_SEC0_Msk                   (0x1UL << FLASH_SECBB2R2_SEC0_Pos)            /*!< 0x00000001 */
@@ -9024,8 +9150,9 @@ typedef struct
 #define FLASH_SECBB2R2_SEC31_Pos                  (31UL)
 #define FLASH_SECBB2R2_SEC31_Msk                  (0x1UL << FLASH_SECBB2R2_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB2R2_SEC31                      FLASH_SECBB2R2_SEC31_Msk                      /*!< Page 63 in bank 2 block-based secure */
+#endif /* !$U3_256K$ */
 
-#if !$U3_512K$
+#if !$U3_512K$ && !$U3_256K$
 /*******************  Bit definition for FLASH_SECBB2R3 register  ******************/
 #define FLASH_SECBB2R3_SEC0_Pos                   (0UL)
 #define FLASH_SECBB2R3_SEC0_Msk                   (0x1UL << FLASH_SECBB2R3_SEC0_Pos)            /*!< 0x00000001 */
@@ -9222,8 +9349,8 @@ typedef struct
 #define FLASH_SECBB2R4_SEC31_Msk                  (0x1UL << FLASH_SECBB2R4_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB2R4_SEC31                      FLASH_SECBB2R4_SEC31_Msk                      /*!< Page 127 in bank 2 block-based secure */
 
-#endif /* $U3_512K$ */
-#if $U3_2M$
+#endif /* $U3_512K$ && !$U3_256K$*/
+#if $U3_2M$ ||  $U3_1M5$
 /*******************  Bit definition for FLASH_SECBB2R5 register  ******************/
 #define FLASH_SECBB2R5_SEC0_Pos                   (0UL)
 #define FLASH_SECBB2R5_SEC0_Msk                   (0x1UL << FLASH_SECBB2R5_SEC0_Pos)            /*!< 0x00000001 */
@@ -9420,6 +9547,7 @@ typedef struct
 #define FLASH_SECBB2R6_SEC31_Msk                  (0x1UL << FLASH_SECBB2R6_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB2R6_SEC31                      FLASH_SECBB2R6_SEC31_Msk                      /*!< Page 127 in bank 2 block-based secure */
 
+#if !$U3_1M5$
 /*******************  Bit definition for FLASH_SECBB2R7 register  ******************/
 #define FLASH_SECBB2R7_SEC0_Pos                   (0UL)
 #define FLASH_SECBB2R7_SEC0_Msk                   (0x1UL << FLASH_SECBB2R7_SEC0_Pos)            /*!< 0x00000001 */
@@ -9616,7 +9744,8 @@ typedef struct
 #define FLASH_SECBB2R8_SEC31_Msk                  (0x1UL << FLASH_SECBB2R8_SEC31_Pos)           /*!< 0x80000000 */
 #define FLASH_SECBB2R8_SEC31                      FLASH_SECBB2R8_SEC31_Msk                      /*!< Page 127 in bank 2 block-based secure */
 
-#endif /* $U3_2M$ */
+#endif /* $U3_1M5$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 /**********************  Bits definition for FLASH_SECHDPCR register  ***************/
 #define FLASH_SECHDPCR_HDP1_ACCDIS_Pos            (0UL)
 #define FLASH_SECHDPCR_HDP1_ACCDIS_Msk            (0xFFUL << FLASH_SECHDPCR_HDP1_ACCDIS_Pos)    /*!< 0x000000FF */
@@ -10053,7 +10182,7 @@ typedef struct
 #define FLASH_PRIVBB1R4_PRIV31                      FLASH_PRIVBB1R4_PRIV31_Msk                      /*!< Page 127 in bank 1 block-based privilege */
 
 #endif /* $U3_512K$ */
-#if $U3_2M$
+#if $U3_2M$ ||  $U3_1M5$
 /*******************  Bit definition for FLASH_PRIVBB1R5 register  ******************/
 #define FLASH_PRIVBB1R5_PRIV0_Pos                   (0UL)
 #define FLASH_PRIVBB1R5_PRIV0_Msk                   (0x1UL << FLASH_PRIVBB1R5_PRIV0_Pos)            /*!< 0x00000001 */
@@ -10250,6 +10379,7 @@ typedef struct
 #define FLASH_PRIVBB1R6_PRIV31_Msk                  (0x1UL << FLASH_PRIVBB1R6_PRIV31_Pos)           /*!< 0x80000000 */
 #define FLASH_PRIVBB1R6_PRIV31                      FLASH_PRIVBB1R6_PRIV31_Msk                      /*!< Page 127 in bank 1 block-based privilege */
 
+#if !$U3_1M5$
 /*******************  Bit definition for FLASH_PRIVBB1R7 register  ******************/
 #define FLASH_PRIVBB1R7_PRIV0_Pos                   (0UL)
 #define FLASH_PRIVBB1R7_PRIV0_Msk                   (0x1UL << FLASH_PRIVBB1R7_PRIV0_Pos)            /*!< 0x00000001 */
@@ -10446,7 +10576,8 @@ typedef struct
 #define FLASH_PRIVBB1R8_PRIV31_Msk                  (0x1UL << FLASH_PRIVBB1R8_PRIV31_Pos)           /*!< 0x80000000 */
 #define FLASH_PRIVBB1R8_PRIV31                      FLASH_PRIVBB1R8_PRIV31_Msk                      /*!< Page 127 in bank 1 block-based privilege */
 
-#endif  /* $U3_2M$ */
+#endif /* $U3_1M5$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 /*******************  Bit definition for FLASH_PRIVBB2R1 register  ******************/
 #define FLASH_PRIVBB2R1_PRIV0_Pos                   (0UL)
 #define FLASH_PRIVBB2R1_PRIV0_Msk                   (0x1UL << FLASH_PRIVBB2R1_PRIV0_Pos)            /*!< 0x00000001 */
@@ -10841,7 +10972,7 @@ typedef struct
 #define FLASH_PRIVBB2R4_PRIV31                      FLASH_PRIVBB2R4_PRIV31_Msk                      /*!< Page 127 in bank 2 block-based privilege */
 
 #endif /* $U3_512K$ */
-#if $U3_2M$
+#if $U3_2M$ ||  $U3_1M5$
 /*******************  Bit definition for FLASH_PRIVBB2R5 register  ******************/
 #define FLASH_PRIVBB2R5_PRIV0_Pos                   (0UL)
 #define FLASH_PRIVBB2R5_PRIV0_Msk                   (0x1UL << FLASH_PRIVBB2R5_PRIV0_Pos)            /*!< 0x00000001 */
@@ -11038,6 +11169,7 @@ typedef struct
 #define FLASH_PRIVBB2R6_PRIV31_Msk                  (0x1UL << FLASH_PRIVBB2R6_PRIV31_Pos)           /*!< 0x80000000 */
 #define FLASH_PRIVBB2R6_PRIV31                      FLASH_PRIVBB2R6_PRIV31_Msk                      /*!< Page 31 in bank 2 block-based privilege */
 
+#if !$U3_1M5$
 /*******************  Bit definition for FLASH_PRIVBB2R7 register  ******************/
 #define FLASH_PRIVBB2R7_PRIV0_Pos                   (0UL)
 #define FLASH_PRIVBB2R7_PRIV0_Msk                   (0x1UL << FLASH_PRIVBB2R7_PRIV0_Pos)            /*!< 0x00000001 */
@@ -11234,7 +11366,8 @@ typedef struct
 #define FLASH_PRIVBB2R8_PRIV31_Msk                  (0x1UL << FLASH_PRIVBB2R8_PRIV31_Pos)           /*!< 0x80000000 */
 #define FLASH_PRIVBB2R8_PRIV31                      FLASH_PRIVBB2R8_PRIV31_Msk                      /*!< Page 127 in bank 2 block-based privilege */
 
-#endif /* $U3_2M$ */
+#endif /* $U3_1M5$ */
+#endif /* $U3_2M$ || $U3_1M5$ */
 /******************  Bits definition for FLASH_OEM1KEYR1 register  *****************/
 #define FLASH_OEM1KEYR1_OEM1KEY_Pos         (0UL)
 #define FLASH_OEM1KEYR1_OEM1KEY_Msk         (0xFFFFFFFFUL << FLASH_OEM1KEYR1_OEM1KEY_Pos) /*!< 0xFFFFFFFFF */
@@ -11283,6 +11416,251 @@ typedef struct
 #define FLASH_OEMKEYSR_OEM2KEYCRC_Msk       (0xFFUL << FLASH_OEMKEYSR_OEM2KEYCRC_Pos)  /*!< 0x00FF0000 */
 #define FLASH_OEMKEYSR_OEM2KEYCRC           FLASH_OEMKEYSR_OEM2KEYCRC_Msk              /*!< 8-bits OEMKEY2 CRC */
 
+#if $U3_1M5$
+/******************************************************************************/
+/*                                                                            */
+/*                              GFXPAND Registers                             */
+/*                                                                            */
+/******************************************************************************/
+
+/*******************  Bit definition for GFXPAND_CR register  ****************/
+#define GFXPAND_CR_START_Pos              (0U)
+#define GFXPAND_CR_START_Msk              (0x1UL << GFXPAND_CR_START_Pos)        /*!< 0x00000001 */
+#define GFXPAND_CR_START                  GFXPAND_CR_START_Msk                   /*!< Start/Stop bit */
+
+#define GFXPAND_CR_SEN_Pos                (2U)
+#define GFXPAND_CR_SEN_Msk                (0x1UL << GFXPAND_CR_SEN_Pos)          /*!< 0x00000004 */
+#define GFXPAND_CR_SEN                    GFXPAND_CR_SEN_Msk                     /*!< Scaler enable */
+
+#define GFXPAND_CR_RSTCLUT_Pos            (4U)
+#define GFXPAND_CR_RSTCLUT_Msk            (0x1UL << GFXPAND_CR_RSTCLUT_Pos)      /*!< 0x00000010 */
+#define GFXPAND_CR_RSTCLUT                GFXPAND_CR_RSTCLUT_Msk                 /*!< Reset CLUT */
+
+#define GFXPAND_CR_IDMAEN_Pos             (8U)
+#define GFXPAND_CR_IDMAEN_Msk             (0x1UL << GFXPAND_CR_IDMAEN_Pos)       /*!< 0x00000100 */
+#define GFXPAND_CR_IDMAEN                 GFXPAND_CR_IDMAEN_Msk                  /*!< Input DMA enable */
+
+#define GFXPAND_CR_ODMAEN_Pos             (9U)
+#define GFXPAND_CR_ODMAEN_Msk             (0x1UL << GFXPAND_CR_ODMAEN_Pos)       /*!< 0x00000200 */
+#define GFXPAND_CR_ODMAEN                 GFXPAND_CR_ODMAEN_Msk                  /*!< Output DMA enable */
+
+#define GFXPAND_CR_IFT_Pos                (16U)
+#define GFXPAND_CR_IFT_Msk                (0x3UL << GFXPAND_CR_IFT_Pos)         /*!< 0x00030000 */
+#define GFXPAND_CR_IFT                    GFXPAND_CR_IFT_Msk                     /*!< Input FIFO threshold */
+#define GFXPAND_CR_IFT_4BYTE              (0x0UL << GFXPAND_CR_IFT_Pos)         /*!< 4 bytes */
+#define GFXPAND_CR_IFT_8BYTE              (0x1UL << GFXPAND_CR_IFT_Pos)         /*!< 8 bytes */
+#define GFXPAND_CR_IFT_16BYTE             (0x2UL << GFXPAND_CR_IFT_Pos)         /*!< 16 bytes */
+#define GFXPAND_CR_IFT_32BYTE             (0x3UL << GFXPAND_CR_IFT_Pos)         /*!< 32 bytes */
+
+#define GFXPAND_CR_OFT_Pos                (24U)
+#define GFXPAND_CR_OFT_Msk                (0x3UL << GFXPAND_CR_OFT_Pos)         /*!< 0x03000000 */
+#define GFXPAND_CR_OFT                    GFXPAND_CR_OFT_Msk                    /*!< Output FIFO threshold */
+#define GFXPAND_CR_OFT_4BYTE              (0x0UL << GFXPAND_CR_OFT_Pos)         /*!< 4 bytes */
+#define GFXPAND_CR_OFT_8BYTE              (0x1UL << GFXPAND_CR_OFT_Pos)         /*!< 8 bytes */
+#define GFXPAND_CR_OFT_16BYTE             (0x2UL << GFXPAND_CR_OFT_Pos)         /*!< 16 bytes */
+#define GFXPAND_CR_OFT_32BYTE             (0x3UL << GFXPAND_CR_OFT_Pos)         /*!< 32 bytes */
+
+/*******************  Bit definition for GFXPAND_ISR register  ****************/
+#define GFXPAND_ISR_DPCF_Pos              (0U)
+#define GFXPAND_ISR_DPCF_Msk              (0x1UL << GFXPAND_ISR_DPCF_Pos)        /*!< 0x00000001 */
+#define GFXPAND_ISR_DPCF                  GFXPAND_ISR_DPCF_Msk                   /*!< Data processing complete flag */
+
+#define GFXPAND_ISR_IFNFF_Pos             (4U)
+#define GFXPAND_ISR_IFNFF_Msk             (0x1UL << GFXPAND_ISR_IFNFF_Pos)       /*!< 0x00000010 */
+#define GFXPAND_ISR_IFNFF                 GFXPAND_ISR_IFNFF_Msk                  /*!< Input FIFO not full flag */
+
+#define GFXPAND_ISR_OFNEF_Pos             (5U)
+#define GFXPAND_ISR_OFNEF_Msk             (0x1UL << GFXPAND_ISR_OFNEF_Pos)       /*!< 0x00000020 */
+#define GFXPAND_ISR_OFNEF                 GFXPAND_ISR_OFNEF_Msk                  /*!< Output FIFO not empty flag */
+
+#define GFXPAND_ISR_IFTF_Pos              (6U)
+#define GFXPAND_ISR_IFTF_Msk              (0x1UL << GFXPAND_ISR_IFTF_Pos)        /*!< 0x00000040 */
+#define GFXPAND_ISR_IFTF                  GFXPAND_ISR_IFTF_Msk                   /*!< Input FIFO threshold flag */
+
+#define GFXPAND_ISR_OFTF_Pos              (7U)
+#define GFXPAND_ISR_OFTF_Msk              (0x1UL << GFXPAND_ISR_OFTF_Pos)        /*!< 0x00000080 */
+#define GFXPAND_ISR_OFTF                  GFXPAND_ISR_OFTF_Msk                   /*!< Output FIFO threshold flag */
+
+#define GFXPAND_ISR_DPEF_Pos              (16U)
+#define GFXPAND_ISR_DPEF_Msk              (0x1UL << GFXPAND_ISR_DPEF_Pos)        /*!< 0x00010000 */
+#define GFXPAND_ISR_DPEF                  GFXPAND_ISR_DPEF_Msk                   /*!< Data processing error flag */
+
+#define GFXPAND_ISR_SPEF_Pos              (17U)
+#define GFXPAND_ISR_SPEF_Msk              (0x1UL << GFXPAND_ISR_SPEF_Pos)        /*!< 0x00020000 */
+#define GFXPAND_ISR_SPEF                  GFXPAND_ISR_SPEF_Msk                   /*!< Skipper processing error flag */
+
+/*******************  Bit definition for GFXPAND_IER register  ****************/
+#define GFXPAND_IER_DPCIE_Pos             (0U)
+#define GFXPAND_IER_DPCIE_Msk             (0x1UL << GFXPAND_IER_DPCIE_Pos)       /*!< 0x00000001 */
+#define GFXPAND_IER_DPCIE                 GFXPAND_IER_DPCIE_Msk                  /*!< Data processing complete interrupt enable */
+
+#define GFXPAND_IER_IFNFIE_Pos            (4U)
+#define GFXPAND_IER_IFNFIE_Msk            (0x1UL << GFXPAND_IER_IFNFIE_Pos)      /*!< 0x00000010 */
+#define GFXPAND_IER_IFNFIE                GFXPAND_IER_IFNFIE_Msk                 /*!< Input FIFO not full interrupt enable */
+
+#define GFXPAND_IER_OFNEIE_Pos            (5U)
+#define GFXPAND_IER_OFNEIE_Msk            (0x1UL << GFXPAND_IER_OFNEIE_Pos)      /*!< 0x00000020 */
+#define GFXPAND_IER_OFNEIE                GFXPAND_IER_OFNEIE_Msk                 /*!< Output FIFO not empty interrupt enable */
+
+#define GFXPAND_IER_IFTIE_Pos             (6U)
+#define GFXPAND_IER_IFTIE_Msk             (0x1UL << GFXPAND_IER_IFTIE_Pos)       /*!< 0x00000040 */
+#define GFXPAND_IER_IFTIE                 GFXPAND_IER_IFTIE_Msk                  /*!< Input FIFO threshold interrupt enable */
+
+#define GFXPAND_IER_OFTIE_Pos             (7U)
+#define GFXPAND_IER_OFTIE_Msk             (0x1UL << GFXPAND_IER_OFTIE_Pos)       /*!< 0x00000080 */
+#define GFXPAND_IER_OFTIE                 GFXPAND_IER_OFTIE_Msk                  /*!< Output FIFO threshold interrupt enable */
+
+#define GFXPAND_IER_DPEIE_Pos             (16U)
+#define GFXPAND_IER_DPEIE_Msk             (0x1UL << GFXPAND_IER_DPEIE_Pos)       /*!< 0x00010000 */
+#define GFXPAND_IER_DPEIE                 GFXPAND_IER_DPEIE_Msk                  /*!< Data processing error interrupt enable */
+
+#define GFXPAND_IER_SPEIE_Pos             (17U)
+#define GFXPAND_IER_SPEIE_Msk             (0x1UL << GFXPAND_IER_SPEIE_Pos)       /*!< 0x00020000 */
+#define GFXPAND_IER_SPEIE                 GFXPAND_IER_SPEIE_Msk                  /*!< Skipper processing error interrupt enable */
+
+/*******************  Bit definition for GFXPAND_IFCR register  ***************/
+#define GFXPAND_IFCR_CDPCF_Pos            (0U)
+#define GFXPAND_IFCR_CDPCF_Msk            (0x1UL << GFXPAND_IFCR_CDPCF_Pos)      /*!< 0x00000001 */
+#define GFXPAND_IFCR_CDPCF                GFXPAND_IFCR_CDPCF_Msk                 /*!< Clear data processing complete flag */
+
+#define GFXPAND_IFCR_CIFNFF_Pos           (4U)
+#define GFXPAND_IFCR_CIFNFF_Msk           (0x1UL << GFXPAND_IFCR_CIFNFF_Pos)     /*!< 0x00000010 */
+#define GFXPAND_IFCR_CIFNFF               GFXPAND_IFCR_CIFNFF_Msk                /*!< Clear input FIFO not full flag */
+
+#define GFXPAND_IFCR_COFNEF_Pos           (5U)
+#define GFXPAND_IFCR_COFNEF_Msk           (0x1UL << GFXPAND_IFCR_COFNEF_Pos)     /*!< 0x00000020 */
+#define GFXPAND_IFCR_COFNEF               GFXPAND_IFCR_COFNEF_Msk                /*!< Clear output FIFO not empty flag */
+
+#define GFXPAND_IFCR_CIFTF_Pos            (6U)
+#define GFXPAND_IFCR_CIFTF_Msk            (0x1UL << GFXPAND_IFCR_CIFTF_Pos)      /*!< 0x00000040 */
+#define GFXPAND_IFCR_CIFTF                GFXPAND_IFCR_CIFTF_Msk                 /*!< Clear input FIFO threshold flag */
+
+#define GFXPAND_IFCR_COFTF_Pos            (7U)
+#define GFXPAND_IFCR_COFTF_Msk            (0x1UL << GFXPAND_IFCR_COFTF_Pos)      /*!< 0x00000080 */
+#define GFXPAND_IFCR_COFTF                GFXPAND_IFCR_COFTF_Msk                 /*!< Clear output FIFO threshold flag */
+
+#define GFXPAND_IFCR_CDPEF_Pos            (16U)
+#define GFXPAND_IFCR_CDPEF_Msk            (0x1UL << GFXPAND_IFCR_CDPEF_Pos)      /*!< 0x00010000 */
+#define GFXPAND_IFCR_CDPEF                GFXPAND_IFCR_CDPEF_Msk                 /*!< Clear data processing error flag */
+
+#define GFXPAND_IFCR_CSPEF_Pos            (17U)
+#define GFXPAND_IFCR_CSPEF_Msk            (0x1UL << GFXPAND_IFCR_CSPEF_Pos)      /*!< 0x00020000 */
+#define GFXPAND_IFCR_CSPEF                GFXPAND_IFCR_CSPEF_Msk                 /*!< Clear skipper processing error flag */
+
+/*******************  Bit definition for GFXPAND_ICFGR register  **************/
+#define GFXPAND_ICFGR_MODE_Pos            (0U)
+#define GFXPAND_ICFGR_MODE_Msk            (0x7UL << GFXPAND_ICFGR_MODE_Pos)      /*!< 0x00000007 */
+#define GFXPAND_ICFGR_MODE                GFXPAND_ICFGR_MODE_Msk                 /*!< Input mode */
+#define GFXPAND_ICFGR_MODE_A4RLE         (0x0UL << GFXPAND_ICFGR_MODE_Pos)      /*!< A4RLE */
+#define GFXPAND_ICFGR_MODE_L6RLE         (0x1UL << GFXPAND_ICFGR_MODE_Pos)      /*!< L6RLE */
+#define GFXPAND_ICFGR_MODE_RGB565        (0x2UL << GFXPAND_ICFGR_MODE_Pos)      /*!< RGB565 */
+#define GFXPAND_ICFGR_MODE_QOI           (0x3UL << GFXPAND_ICFGR_MODE_Pos)      /*!< QOI */
+#define GFXPAND_ICFGR_MODE_U8BPP         (0x4UL << GFXPAND_ICFGR_MODE_Pos)      /*!< Uncompressed 8-bpp */
+#define GFXPAND_ICFGR_MODE_U16BPP        (0x5UL << GFXPAND_ICFGR_MODE_Pos)      /*!< Uncompressed 16-bpp */
+#define GFXPAND_ICFGR_MODE_U24BPP        (0x6UL << GFXPAND_ICFGR_MODE_Pos)      /*!< Uncompressed 24-bpp */
+#define GFXPAND_ICFGR_MODE_U32BPP        (0x7UL << GFXPAND_ICFGR_MODE_Pos)      /*!< Uncompressed 32-bpp */
+#define GFXPAND_ICFGR_A4RLEFREN_Pos       (16U)
+#define GFXPAND_ICFGR_A4RLEFREN_Msk       (0x1UL << GFXPAND_ICFGR_A4RLEFREN_Pos) /*!< 0x00010000 */
+#define GFXPAND_ICFGR_A4RLEFREN           GFXPAND_ICFGR_A4RLEFREN_Msk            /*!< A4RLE F RUN enable */
+
+#define GFXPAND_ICFGR_ALPHA_Pos           (8U)
+#define GFXPAND_ICFGR_ALPHA_Msk           (0xFFUL << GFXPAND_ICFGR_ALPHA_Pos)    /*!< 0x0000FF00 */
+#define GFXPAND_ICFGR_ALPHA               GFXPAND_ICFGR_ALPHA_Msk                /*!< Default alpha value */
+
+/*******************  Bit definition for GFXPAND_IHWR register  ***************/
+#define GFXPAND_IHWR_WIDTH_Pos            (0U)
+#define GFXPAND_IHWR_WIDTH_Msk            (0xFFFUL << GFXPAND_IHWR_WIDTH_Pos)    /*!< 0x00000FFF */
+#define GFXPAND_IHWR_WIDTH                GFXPAND_IHWR_WIDTH_Msk                 /*!< Image width */
+
+#define GFXPAND_IHWR_HEIGHT_Pos           (16U)
+#define GFXPAND_IHWR_HEIGHT_Msk           (0xFFFUL << GFXPAND_IHWR_HEIGHT_Pos)   /*!< 0x0FFF0000 */
+#define GFXPAND_IHWR_HEIGHT               GFXPAND_IHWR_HEIGHT_Msk                /*!< Image height */
+
+/*******************  Bit definition for GFXPAND_HSR register  ****************/
+#define GFXPAND_HSR_HSTART_Pos            (0U)
+#define GFXPAND_HSR_HSTART_Msk            (0xFFFUL << GFXPAND_HSR_HSTART_Pos)    /*!< 0x00000FFF */
+#define GFXPAND_HSR_HSTART                GFXPAND_HSR_HSTART_Msk                 /*!< Horizontal start (pixels to skip) */
+
+#define GFXPAND_HSR_HSIZE_Pos             (16U)
+#define GFXPAND_HSR_HSIZE_Msk             (0xFFFUL << GFXPAND_HSR_HSIZE_Pos)     /*!< 0x0FFF0000 */
+#define GFXPAND_HSR_HSIZE                 GFXPAND_HSR_HSIZE_Msk                  /*!< Horizontal size (pixels to emit) */
+
+/*******************  Bit definition for GFXPAND_VSR register  ****************/
+#define GFXPAND_VSR_VSTART_Pos            (0U)
+#define GFXPAND_VSR_VSTART_Msk            (0xFFFUL << GFXPAND_VSR_VSTART_Pos)    /*!< 0x00000FFF */
+#define GFXPAND_VSR_VSTART                GFXPAND_VSR_VSTART_Msk                 /*!< Vertical start (lines to skip) */
+
+#define GFXPAND_VSR_VSIZE_Pos             (16U)
+#define GFXPAND_VSR_VSIZE_Msk             (0xFFFUL << GFXPAND_VSR_VSIZE_Pos)     /*!< 0x0FFF0000 */
+#define GFXPAND_VSR_VSIZE                 GFXPAND_VSR_VSIZE_Msk                  /*!< Vertical size (lines to emit) */
+
+/*******************  Bit definition for GFXPAND_SSR register  ****************/
+#define GFXPAND_SSR_HSTEP_Pos             (0U)
+#define GFXPAND_SSR_HSTEP_Msk             (0xFFFUL << GFXPAND_SSR_HSTEP_Pos)     /*!< 0x00000FFF */
+#define GFXPAND_SSR_HSTEP                 GFXPAND_SSR_HSTEP_Msk                  /*!< Horizontal step */
+
+#define GFXPAND_SSR_VSTEP_Pos             (16U)
+#define GFXPAND_SSR_VSTEP_Msk             (0xFFFUL << GFXPAND_SSR_VSTEP_Pos)     /*!< 0x0FFF0000 */
+#define GFXPAND_SSR_VSTEP                 GFXPAND_SSR_VSTEP_Msk                  /*!< Vertical step */
+
+/*******************  Bit definition for GFXPAND_SPR register  ****************/
+#define GFXPAND_SPR_HPHASE_Pos            (0U)
+#define GFXPAND_SPR_HPHASE_Msk            (0xFFFUL << GFXPAND_SPR_HPHASE_Pos)    /*!< 0x00000FFF */
+#define GFXPAND_SPR_HPHASE                GFXPAND_SPR_HPHASE_Msk                 /*!< Horizontal phase */
+
+#define GFXPAND_SPR_VPHASE_Pos            (16U)
+#define GFXPAND_SPR_VPHASE_Msk            (0xFFFUL << GFXPAND_SPR_VPHASE_Pos)    /*!< 0x0FFF0000 */
+#define GFXPAND_SPR_VPHASE                GFXPAND_SPR_VPHASE_Msk                 /*!< Vertical phase */
+
+/*******************  Bit definition for GFXPAND_OCFGR register  *************/
+#define GFXPAND_OCFGR_MODE_Pos            (0U)
+#define GFXPAND_OCFGR_MODE_Msk            (0x7UL << GFXPAND_OCFGR_MODE_Pos)      /*!< 0x00000007 */
+#define GFXPAND_OCFGR_MODE                GFXPAND_OCFGR_MODE_Msk                 /*!< Output pixel format mode */
+#define GFXPAND_OCFGR_MODE_A4            (0x0UL << GFXPAND_OCFGR_MODE_Pos)      /*!< A4 */
+#define GFXPAND_OCFGR_MODE_RGB565        (0x2UL << GFXPAND_OCFGR_MODE_Pos)      /*!< RGB565 */
+#define GFXPAND_OCFGR_MODE_RGB888        (0x3UL << GFXPAND_OCFGR_MODE_Pos)      /*!< RGB888 */
+#define GFXPAND_OCFGR_MODE_ARGB8888      (0x4UL << GFXPAND_OCFGR_MODE_Pos)      /*!< ARGB8888 */
+
+#define GFXPAND_OCFGR_AI_Pos              (4U)
+#define GFXPAND_OCFGR_AI_Msk              (0x1UL << GFXPAND_OCFGR_AI_Pos)        /*!< 0x00000010 */
+#define GFXPAND_OCFGR_AI                  GFXPAND_OCFGR_AI_Msk                   /*!< Alpha inverted */
+
+#define GFXPAND_OCFGR_RBS_Pos             (5U)
+#define GFXPAND_OCFGR_RBS_Msk             (0x1UL << GFXPAND_OCFGR_RBS_Pos)       /*!< 0x00000020 */
+#define GFXPAND_OCFGR_RBS                 GFXPAND_OCFGR_RBS_Msk                  /*!< Red/Blue swap */
+
+#define GFXPAND_OCFGR_APOS_Pos            (6U)
+#define GFXPAND_OCFGR_APOS_Msk            (0x1UL << GFXPAND_OCFGR_APOS_Pos)      /*!< 0x00000040 */
+#define GFXPAND_OCFGR_APOS                GFXPAND_OCFGR_APOS_Msk                 /*!< Alpha position */
+
+/*******************  Bit definition for GFXPAND_IDR register  ***************/
+#define GFXPAND_IDR_DATA_Pos             (0U)
+#define GFXPAND_IDR_DATA_Msk             (0xFFFFFFFFUL << GFXPAND_IDR_DATA_Pos)  /*!< 0xFFFFFFFF */
+#define GFXPAND_IDR_DATA                 GFXPAND_IDR_DATA_Msk                    /*!< Input data */
+
+/*******************  Bit definition for GFXPAND_ODR register  ***************/
+#define GFXPAND_ODR_DATA_Pos             (0U)
+#define GFXPAND_ODR_DATA_Msk             (0xFFFFFFFFUL << GFXPAND_ODR_DATA_Pos)  /*!< 0xFFFFFFFF */
+#define GFXPAND_ODR_DATA                 GFXPAND_ODR_DATA_Msk                    /*!< Output data */
+
+/*******************  Bit definition for GFXPAND_CLUT entries  ****************/
+#define GFXPAND_CLUT_ALPHA_Pos            (24U)
+#define GFXPAND_CLUT_ALPHA_Msk            (0xFFUL << GFXPAND_CLUT_ALPHA_Pos)     /*!< 0xFF000000 */
+#define GFXPAND_CLUT_ALPHA                GFXPAND_CLUT_ALPHA_Msk                 /*!< Alpha channel */
+
+#define GFXPAND_CLUT_RED_Pos              (16U)
+#define GFXPAND_CLUT_RED_Msk              (0xFFUL << GFXPAND_CLUT_RED_Pos)       /*!< 0x00FF0000 */
+#define GFXPAND_CLUT_RED                  GFXPAND_CLUT_RED_Msk                   /*!< Red channel */
+
+#define GFXPAND_CLUT_GREEN_Pos            (8U)
+#define GFXPAND_CLUT_GREEN_Msk            (0xFFUL << GFXPAND_CLUT_GREEN_Pos)     /*!< 0x0000FF00 */
+#define GFXPAND_CLUT_GREEN                GFXPAND_CLUT_GREEN_Msk                 /*!< Green channel */
+
+#define GFXPAND_CLUT_BLUE_Pos             (0U)
+#define GFXPAND_CLUT_BLUE_Msk             (0xFFUL << GFXPAND_CLUT_BLUE_Pos)      /*!< 0x000000FF */
+#define GFXPAND_CLUT_BLUE                 GFXPAND_CLUT_BLUE_Msk                  /*!< Blue channel */
+
+#endif /* $U3_1M5$ */
 /******************************************************************************/
 /*                                                                            */
 /*                       General Purpose IOs (GPIO)                           */
@@ -12236,10 +12614,13 @@ typedef struct
 #define GTZC_CFGR3_TSC_Msk                  (0x01UL << GTZC_CFGR3_TSC_Pos)          /*!< 0x00000008 */
 #define GTZC_CFGR3_ICACHE_REG_Pos           (6UL)
 #define GTZC_CFGR3_ICACHE_REG_Msk           (0x01UL << GTZC_CFGR3_ICACHE_REG_Pos)   /*!< 0x00000020 */
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_CFGR3_ADC1_Pos                 (8UL)
+#define GTZC_CFGR3_ADC1_Msk                 (0x01UL << GTZC_CFGR3_ADC1_Pos)         /*!< 0x00000100 */
+#else
 #define GTZC_CFGR3_ADC12_Pos                (8UL)
 #define GTZC_CFGR3_ADC12_Msk                (0x01UL << GTZC_CFGR3_ADC12_Pos)        /*!< 0x00000100 */
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_CFGR3_AES_Pos                  (11UL)
 #define GTZC_CFGR3_AES_Msk                  (0x01UL << GTZC_CFGR3_AES_Pos)          /*!< 0x00000800 */
@@ -12272,6 +12653,10 @@ typedef struct
 #define GTZC_CFGR3_ADF1_Pos                 (24UL)
 #define GTZC_CFGR3_ADF1_Msk                 (0x01UL << GTZC_CFGR3_ADF1_Pos)         /*!< 0x01000000 */
 #endif /* !$U3_512K$ */
+#if $U3_1M5$
+#define GTZC_CFGR3_GFXPAND1_Pos             (25UL)
+#define GTZC_CFGR3_GFXPAND1_Msk             (0x01UL << GTZC_CFGR3_GFXPAND1_Pos)     /*!< 0x02000000 */
+#endif /* $U3_1M5$ */
 #if $U3_2M$ || $U3_1M5$
 #define GTZC_CFGR3_HSP1_Pos                 (29UL)
 #define GTZC_CFGR3_HSP1_Msk                 (0x01UL << GTZC_CFGR3_HSP1_Pos)         /*!< 0x20000000 */
@@ -12406,7 +12791,7 @@ typedef struct
 #define GTZC_TZSC1_SECCFGR2_TIM16_Msk           GTZC_CFGR2_TIM16_Msk
 #define GTZC_TZSC1_SECCFGR2_TIM17_Pos           GTZC_CFGR2_TIM17_Pos
 #define GTZC_TZSC1_SECCFGR2_TIM17_Msk           GTZC_CFGR2_TIM17_Msk
-#if !$U3_512K$ && !$U3_256K$ 
+#if !$U3_512K$ && !$U3_256K$
 #define GTZC_TZSC1_SECCFGR2_SAI1_Pos            GTZC_CFGR2_SAI1_Pos
 #define GTZC_TZSC1_SECCFGR2_SAI1_Msk            GTZC_CFGR2_SAI1_Msk
 #endif /* !$U3_512K$ && !$U3_256K$ */
@@ -12440,10 +12825,13 @@ typedef struct
 #define GTZC_TZSC1_SECCFGR3_TSC_Msk             GTZC_CFGR3_TSC_Msk
 #define GTZC_TZSC1_SECCFGR3_ICACHE_REG_Pos      GTZC_CFGR3_ICACHE_REG_Pos
 #define GTZC_TZSC1_SECCFGR3_ICACHE_REG_Msk      GTZC_CFGR3_ICACHE_REG_Msk
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_TZSC1_SECCFGR3_ADC1_Pos            GTZC_CFGR3_ADC1_Pos
+#define GTZC_TZSC1_SECCFGR3_ADC1_Msk            GTZC_CFGR3_ADC1_Msk
+#else
 #define GTZC_TZSC1_SECCFGR3_ADC12_Pos           GTZC_CFGR3_ADC12_Pos
 #define GTZC_TZSC1_SECCFGR3_ADC12_Msk           GTZC_CFGR3_ADC12_Msk
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_TZSC1_SECCFGR3_AES_Pos             GTZC_CFGR3_AES_Pos
 #define GTZC_TZSC1_SECCFGR3_AES_Msk             GTZC_CFGR3_AES_Msk
@@ -12476,6 +12864,10 @@ typedef struct
 #define GTZC_TZSC1_SECCFGR3_ADF1_Pos            GTZC_CFGR3_ADF1_Pos
 #define GTZC_TZSC1_SECCFGR3_ADF1_Msk            GTZC_CFGR3_ADF1_Msk
 #endif /* !$U3_512K$ */
+#if $U3_1M5$
+#define GTZC_TZSC1_SECCFGR3_GFXPAND1_Pos        GTZC_CFGR3_GFXPAND1_Pos
+#define GTZC_TZSC1_SECCFGR3_GFXPAND1_Msk        GTZC_CFGR3_GFXPAND1_Msk
+#endif /* $U3_1M5$ */
 #if $U3_2M$ || $U3_1M5$
 #define GTZC_TZSC1_SECCFGR1_HSP1_Pos            GTZC_CFGR3_HSP1_Pos
 #define GTZC_TZSC1_SECCFGR1_HSP1_Msk            GTZC_CFGR3_HSP1_Msk
@@ -12602,10 +12994,13 @@ typedef struct
 #define GTZC_TZSC1_PRIVCFGR3_TSC_Msk            GTZC_CFGR3_TSC_Msk
 #define GTZC_TZSC1_PRIVCFGR3_ICACHE_REG_Pos     GTZC_CFGR3_ICACHE_REG_Pos
 #define GTZC_TZSC1_PRIVCFGR3_ICACHE_REG_Msk     GTZC_CFGR3_ICACHE_REG_Msk
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_TZSC1_PRIVCFGR3_ADC1_Pos           GTZC_CFGR3_ADC1_Pos
+#define GTZC_TZSC1_PRIVCFGR3_ADC1_Msk           GTZC_CFGR3_ADC1_Msk
+#else
 #define GTZC_TZSC1_PRIVCFGR3_ADC12_Pos          GTZC_CFGR3_ADC12_Pos
 #define GTZC_TZSC1_PRIVCFGR3_ADC12_Msk          GTZC_CFGR3_ADC12_Msk
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_TZSC1_PRIVCFGR3_AES_Pos            GTZC_CFGR3_AES_Pos
 #define GTZC_TZSC1_PRIVCFGR3_AES_Msk            GTZC_CFGR3_AES_Msk
@@ -12638,6 +13033,10 @@ typedef struct
 #define GTZC_TZSC1_PRIVCFGR3_ADF1_Pos           GTZC_CFGR3_ADF1_Pos
 #define GTZC_TZSC1_PRIVCFGR3_ADF1_Msk           GTZC_CFGR3_ADF1_Msk
 #endif /* !$U3_512K$ */
+#if $U3_1M5$
+#define GTZC_TZSC1_PRIVCFGR3_GFXPAND1_Pos       GTZC_CFGR3_GFXPAND1_Pos
+#define GTZC_TZSC1_PRIVCFGR3_GFXPAND1_Msk       GTZC_CFGR3_GFXPAND1_Msk
+#endif /* $U3_1M5$ */
 #if $U3_2M$ || $U3_1M5$
 #define GTZC_TZSC1_PRIVCFGR3_HSP1_Pos           GTZC_CFGR3_HSP1_Pos
 #define GTZC_TZSC1_PRIVCFGR3_HSP1_Msk           GTZC_CFGR3_HSP1_Msk
@@ -12764,10 +13163,13 @@ typedef struct
 #define GTZC_TZIC1_IER3_TSC_Msk                 GTZC_CFGR3_TSC_Msk
 #define GTZC_TZIC1_IER3_ICACHE_REG_Pos          GTZC_CFGR3_ICACHE_REG_Pos
 #define GTZC_TZIC1_IER3_ICACHE_REG_Msk          GTZC_CFGR3_ICACHE_REG_Msk
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_TZIC1_IER3_ADC1_Pos                GTZC_CFGR3_ADC1_Pos
+#define GTZC_TZIC1_IER3_ADC1_Msk                GTZC_CFGR3_ADC1_Msk
+#else
 #define GTZC_TZIC1_IER3_ADC12_Pos               GTZC_CFGR3_ADC12_Pos
 #define GTZC_TZIC1_IER3_ADC12_Msk               GTZC_CFGR3_ADC12_Msk
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_TZIC1_IER3_AES_Pos                 GTZC_CFGR3_AES_Pos
 #define GTZC_TZIC1_IER3_AES_Msk                 GTZC_CFGR3_AES_Msk
@@ -12800,6 +13202,10 @@ typedef struct
 #define GTZC_TZIC1_IER3_ADF1_Pos                GTZC_CFGR3_ADF1_Pos
 #define GTZC_TZIC1_IER3_ADF1_Msk                GTZC_CFGR3_ADF1_Msk
 #endif /* !$U3_512K$ */
+#if $U3_1M5$
+#define GTZC_TZIC1_IER3_GFXPAND1_Pos            GTZC_CFGR3_GFXPAND1_Pos
+#define GTZC_TZIC1_IER3_GFXPAND1_Msk            GTZC_CFGR3_GFXPAND1_Msk
+#endif /* $U3_1M5$ */
 #if $U3_2M$ || $U3_1M5$
 #define GTZC_TZSC1_IER3_HSP1_Pos                GTZC_CFGR3_HSP1_Pos
 #define GTZC_TZSC1_IER3_HSP1_Msk                GTZC_CFGR3_HSP1_Msk
@@ -12968,10 +13374,13 @@ typedef struct
 #define GTZC_TZIC1_SR3_TSC_Msk                  GTZC_CFGR3_TSC_Msk
 #define GTZC_TZIC1_SR3_ICACHE_REG_Pos           GTZC_CFGR3_ICACHE_REG_Pos
 #define GTZC_TZIC1_SR3_ICACHE_REG_Msk           GTZC_CFGR3_ICACHE_REG_Msk
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_TZIC1_SR3_ADC1_Pos                 GTZC_CFGR3_ADC1_Pos
+#define GTZC_TZIC1_SR3_ADC1_Msk                 GTZC_CFGR3_ADC1_Msk
+#else
 #define GTZC_TZIC1_SR3_ADC12_Pos                GTZC_CFGR3_ADC12_Pos
 #define GTZC_TZIC1_SR3_ADC12_Msk                GTZC_CFGR3_ADC12_Msk
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_TZIC1_SR3_AES_Pos                  GTZC_CFGR3_AES_Pos
 #define GTZC_TZIC1_SR3_AES_Msk                  GTZC_CFGR3_AES_Msk
@@ -13004,6 +13413,10 @@ typedef struct
 #define GTZC_TZIC1_SR3_ADF1_Pos                 GTZC_CFGR3_ADF1_Pos
 #define GTZC_TZIC1_SR3_ADF1_Msk                 GTZC_CFGR3_ADF1_Msk
 #endif /* !$U3_512K$ */
+#if $U3_1M5$
+#define GTZC_TZIC1_SR3_GFXPAND1_Pos             GTZC_CFGR3_GFXPAND1_Pos
+#define GTZC_TZIC1_SR3_GFXPAND1_Msk             GTZC_CFGR3_GFXPAND1_Msk
+#endif /* $U3_1M5$ */
 #if $U3_2M$ || $U3_1M5$
 #define GTZC_TZIC1_SR2_HSP1_Pos                 GTZC_CFGR3_TIM8_Pos
 #define GTZC_TZIC1_SR2_HSP1_Msk                 GTZC_CFGR3_TIM8_Msk
@@ -13091,6 +13504,10 @@ typedef struct
 #define GTZC_TZIC1_FCR1_CRS_Pos                 GTZC_CFGR1_CRS_Pos
 #define GTZC_TZIC1_FCR1_CRS_Msk                 GTZC_CFGR1_CRS_Msk
 #if $U3_2M$
+#if $U3_1M5$
+#define GTZC_TZIC1_FCR3_GFXPAND1_Pos            GTZC_CFGR3_GFXPAND1_Pos
+#define GTZC_TZIC1_FCR3_GFXPAND1_Msk            GTZC_CFGR3_GFXPAND1_Msk
+#endif /* $U3_1M5$ */
 #define GTZC_TZIC1_FCR1_I2C4_Pos                GTZC_CFGR1_I2C4_Pos
 #define GTZC_TZIC1_FCR1_I2C4_Msk                GTZC_CFGR1_I2C4_Msk
 #endif /* $U3_2M$ */
@@ -13172,10 +13589,13 @@ typedef struct
 #define GTZC_TZIC1_FCR3_TSC_Msk                 GTZC_CFGR3_TSC_Msk
 #define GTZC_TZIC1_FCR3_ICACHE_REG_Pos          GTZC_CFGR3_ICACHE_REG_Pos
 #define GTZC_TZIC1_FCR3_ICACHE_REG_Msk          GTZC_CFGR3_ICACHE_REG_Msk
-#if !$U3_256K$
+#if $U3_256K$
+#define GTZC_TZIC1_FCR3_ADC1_Pos                GTZC_CFGR3_ADC1_Pos
+#define GTZC_TZIC1_FCR3_ADC1_Msk                GTZC_CFGR3_ADC1_Msk
+#else
 #define GTZC_TZIC1_FCR3_ADC12_Pos               GTZC_CFGR3_ADC12_Pos
 #define GTZC_TZIC1_FCR3_ADC12_Msk               GTZC_CFGR3_ADC12_Msk
-#endif /*!$U3_256K$*/
+#endif /* $U3_256K$ */
 #if $U3_CRYPTO$
 #define GTZC_TZIC1_FCR3_AES_Pos                 GTZC_CFGR3_AES_Pos
 #define GTZC_TZIC1_FCR3_AES_Msk                 GTZC_CFGR3_AES_Msk
@@ -17397,6 +17817,7 @@ typedef struct
 #define PWR_CR2_SRAM1PDS1_Pos               (0UL)
 #define PWR_CR2_SRAM1PDS1_Msk               (0x1UL << PWR_CR2_SRAM1PDS1_Pos)        /*!< 0x00000001 */
 #define PWR_CR2_SRAM1PDS1                   PWR_CR2_SRAM1PDS1_Msk                   /*!< SRAM1 page 1 (16 KB) power-down in Stop modes (Stop 0, 1, 2, 3)           */
+#if !$U3_256K$
 #define PWR_CR2_SRAM1PDS2_Pos               (1UL)
 #define PWR_CR2_SRAM1PDS2_Msk               (0x1UL << PWR_CR2_SRAM1PDS2_Pos)        /*!< 0x00000002 */
 #define PWR_CR2_SRAM1PDS2                   PWR_CR2_SRAM1PDS2_Msk                   /*!< SRAM1 page 2 (16 KB) power-down in Stop modes (Stop 0, 1, 2, 3)           */
@@ -17409,14 +17830,15 @@ typedef struct
 #define PWR_CR2_SRAM1PDS5_Pos               (4UL)
 #define PWR_CR2_SRAM1PDS5_Msk               (0x1UL << PWR_CR2_SRAM1PDS5_Pos)        /*!< 0x00000010 */
 #define PWR_CR2_SRAM1PDS5                   PWR_CR2_SRAM1PDS5_Msk                   /*!< SRAM1 page 5 (32 KB) power-down in Stop modes (Stop 0, 1, 2, 3)           */
-#if !$U3_512K$
+#endif/*$U3_256K$*/
+#if !$U3_512K$ && !$U3_256K$
 #define PWR_CR2_SRAM1PDS6_Pos               (5UL)
 #define PWR_CR2_SRAM1PDS6_Msk               (0x1UL << PWR_CR2_SRAM1PDS6_Pos)        /*!< 0x00000020 */
 #define PWR_CR2_SRAM1PDS6                   PWR_CR2_SRAM1PDS6_Msk                   /*!< SRAM1 page 6 (32 KB) power-down in Stop modes (Stop 0, 1, 2, 3)           */
 #define PWR_CR2_SRAM1PDS7_Pos               (6UL)
 #define PWR_CR2_SRAM1PDS7_Msk               (0x1UL << PWR_CR2_SRAM1PDS7_Pos)        /*!< 0x00000040 */
 #define PWR_CR2_SRAM1PDS7                   PWR_CR2_SRAM1PDS7_Msk                   /*!< SRAM1 page 7 (32 KB) power-down in Stop modes (Stop 0, 1, 2, 3)           */
-#endif /* !$U3_512K$ */
+#endif /* !$U3_512K$ && !$U3_256K$ */
 #if $U3_2M$ || $U3_1M5$
 #define PWR_CR2_SRAM3PDS1_Pos               (8UL)
 #define PWR_CR2_SRAM3PDS1_Msk               (0x1UL << PWR_CR2_SRAM3PDS1_Pos)        /*!< 0x00000001 */
@@ -17587,6 +18009,16 @@ typedef struct
 #define PWR_WUCR2_WUPP8_Pos                 (7UL)
 #define PWR_WUCR2_WUPP8_Msk                 (0x1UL << PWR_WUCR2_WUPP8_Pos)          /*!< 0x00000080 */
 #define PWR_WUCR2_WUPP8                     PWR_WUCR2_WUPP8_Msk                     /*!< Wakeup line WKUP8 polarity */
+#if $U3_512K$
+#define PWR_WUCR2_WUPP10_Pos                (9UL)
+#define PWR_WUCR2_WUPP10_Msk                (0x1UL << PWR_WUCR2_WUPP10_Pos)          /*!< 0x00000100 */
+#define PWR_WUCR2_WUPP10                    PWR_WUCR2_WUPP10_Msk                     /*!< Wakeup line WKUP10 polarity */
+#endif/*$U3_512K$*/
+#if $U3_1M5$
+#define PWR_WUCR2_WUPP11_Pos                (10UL)
+#define PWR_WUCR2_WUPP11_Msk                (0x1UL << PWR_WUCR2_WUPP11_Pos)          /*!< 0x00000200 */
+#define PWR_WUCR2_WUPP11                    PWR_WUCR2_WUPP11_Msk                     /*!< Wakeup line WKUP11 polarity */
+#endif/*$U3_1M5$*/
 
 /*******************  Bit definition for PWR_WUCR3 register  ******************/
 #define PWR_WUCR3_WUSEL1_Pos                (0UL)
@@ -18185,6 +18617,7 @@ typedef struct
 #define PWR_PDCRD_PD15_Msk                  (0x1UL << PWR_PDCRD_PD15_Pos)           /*!< 0x00008000 */
 #define PWR_PDCRD_PD15                      PWR_PDCRD_PD15_Msk                      /*!< Apply pull-down for PD15 */
 
+#if !$U3_256K$
 /********************  Bit definition for PWR_PUCRE register  *****************/
 #define PWR_PUCRE_PU0_Pos                   (0UL)
 #define PWR_PUCRE_PU0_Msk                   (0x1UL << PWR_PUCRE_PU0_Pos)            /*!< 0x00000001 */
@@ -18284,6 +18717,7 @@ typedef struct
 #define PWR_PDCRE_PD15_Pos                  (15UL)
 #define PWR_PDCRE_PD15_Msk                  (0x1UL << PWR_PDCRE_PD15_Pos)           /*!< 0x00008000 */
 #define PWR_PDCRE_PD15                      PWR_PDCRE_PD15_Msk                      /*!< Apply pull-down for PE15 */
+#endif/*$U3_256K$*/
 
 #if $U3_2M$ || $U3_1M5$
 /********************  Bit definition for PWR_PUCRF register  *****************/
@@ -18386,7 +18820,7 @@ typedef struct
 #define PWR_PDCRF_PD15_Msk                  (0x1UL << PWR_PDCRF_PD15_Pos)           /*!< 0x00008000 */
 #define PWR_PDCRF_PD15                      PWR_PDCRF_PD15_Msk                      /*!< Apply pull-down for PF15 */
 #endif /* $U3_2M$ || $U3_1M5$ */
-#if !$U3_512K$
+#if !$U3_512K$ && !$U3_256K$
 /********************  Bit definition for PWR_PUCRG register  *****************/
 #if $U3_2M$ || $U3_1M5$
 #define PWR_PUCRG_PU0_Pos                   (0UL)
@@ -18490,7 +18924,7 @@ typedef struct
 #define PWR_PDCRG_PD15_Pos                  (15UL)
 #define PWR_PDCRG_PD15_Msk                  (0x1UL << PWR_PDCRG_PD15_Pos)           /*!< 0x00008000 */
 #define PWR_PDCRG_PD15                      PWR_PDCRG_PD15_Msk                      /*!< Apply pull-down for PG15 */
-#endif /* !$U3_512K$ */
+#endif /* !$U3_512K$  && !$U3_256K$*/
 
 /********************  Bit definition for PWR_PUCRH register  *****************/
 #define PWR_PUCRH_PU0_Pos                   (0UL)
@@ -18547,23 +18981,24 @@ typedef struct
 #define PWR_I3CPUCR1_PB13_I3CPU_Pos         (10UL)
 #define PWR_I3CPUCR1_PB13_I3CPU_Msk         (0x1UL << PWR_I3CPUCR1_PB13_I3CPU_Pos)  /*!< 0x00000400 */
 #define PWR_I3CPUCR1_PB13_I3CPU             PWR_I3CPUCR1_PB13_I3CPU_Msk             /*!< Port B pin 13 I3C pull-up */
-#if !$U3_512K$
+#if !$U3_512K$ && !$U3_256K$
 #define PWR_I3CPUCR1_PB14_I3CPU_Pos         (11UL)
 #define PWR_I3CPUCR1_PB14_I3CPU_Msk         (0x1UL << PWR_I3CPUCR1_PB14_I3CPU_Pos)  /*!< 0x00000800 */
 #define PWR_I3CPUCR1_PB14_I3CPU             PWR_I3CPUCR1_PB14_I3CPU_Msk             /*!< Port B pin 14 I3C pull-up */
-#if $U3_2M$ || $U3_1M5$
+#endif /* !(U3_512K) && !$U3_256K$ */
+#if $U3_1M5$ || $U3_512K$ || $U3_256K$ || $U3_2M$
 #define PWR_I3CPUCR1_PB7_I3CPU_Pos          (12UL)
 #define PWR_I3CPUCR1_PB7_I3CPU_Msk          (0x1UL << PWR_I3CPUCR1_PB7_I3CPU_Pos)   /*!< 0x00001000 */
 #define PWR_I3CPUCR1_PB7_I3CPU              PWR_I3CPUCR1_PB7_I3CPU_Msk              /*!< Port B pin 7 I3C pull-up  */
-#endif /* $U3_2M$ || $U3_1M5$ */
-#endif /* !(U3_512K) */
+#endif /*$U3_1M5$ || $U3_512K$ || $U3_256K$ || $U3_2M$*/
 
 /********************  Bit definition for PWR_I3CPUCR2 register  *****************/
-#if !$U3_512K$
+#if !$U3_512K$ && !$U3_256K$
 #define PWR_I3CPUCR2_PC0_I3CPU_Pos          (0UL)
 #define PWR_I3CPUCR2_PC0_I3CPU_Msk          (0x1UL << PWR_I3CPUCR2_PC0_I3CPU_Pos)   /*!< 0x00000001 */
 #define PWR_I3CPUCR2_PC0_I3CPU              PWR_I3CPUCR2_PC0_I3CPU_Msk              /*!< Port C pin 0 I3C pull-up  */
-#endif /* !(U3_512K) */
+#endif /* !(U3_512K) && !$U3_256K$ */
+#if !$U3_256K$
 #define PWR_I3CPUCR2_PC1_I3CPU_Pos          (1UL)
 #define PWR_I3CPUCR2_PC1_I3CPU_Msk          (0x1UL << PWR_I3CPUCR2_PC1_I3CPU_Pos)   /*!< 0x00000002 */
 #define PWR_I3CPUCR2_PC1_I3CPU              PWR_I3CPUCR2_PC1_I3CPU_Msk              /*!< Port C pin 1 I3C pull-up  */
@@ -18573,7 +19008,8 @@ typedef struct
 #define PWR_I3CPUCR2_PD13_I3CPU_Pos         (4UL)
 #define PWR_I3CPUCR2_PD13_I3CPU_Msk         (0x1UL << PWR_I3CPUCR2_PD13_I3CPU_Pos)  /*!< 0x00000010 */
 #define PWR_I3CPUCR2_PD13_I3CPU             PWR_I3CPUCR2_PD13_I3CPU_Msk             /*!< Port D pin 13 I3C pull-up */
-#if !$U3_512K$
+#endif/*!$U3_256K$*/
+#if !$U3_512K$ && !$U3_256K$
 #define PWR_I3CPUCR2_PG7_I3CPU_Pos          (6UL)
 #define PWR_I3CPUCR2_PG7_I3CPU_Msk          (0x1UL << PWR_I3CPUCR2_PG7_I3CPU_Pos)   /*!< 0x00000040 */
 #define PWR_I3CPUCR2_PG7_I3CPU              PWR_I3CPUCR2_PG7_I3CPU_Msk              /*!< Port G pin 7 I3C pull-up  */
@@ -18586,7 +19022,7 @@ typedef struct
 #define PWR_I3CPUCR2_PG14_I3CPU_Pos         (9UL)
 #define PWR_I3CPUCR2_PG14_I3CPU_Msk         (0x1UL << PWR_I3CPUCR2_PG14_I3CPU_Pos)  /*!< 0x00000200 */
 #define PWR_I3CPUCR2_PG14_I3CPU             PWR_I3CPUCR2_PG14_I3CPU_Msk             /*!< Port G pin 14 I3C pull-up */
-#endif /* !(U3_512K) */
+#endif /* !(U3_512K) && !$U3_256K$*/
 #define PWR_I3CPUCR2_PH3_I3CPU_Pos          (11UL)
 #define PWR_I3CPUCR2_PH3_I3CPU_Msk          (0x1UL << PWR_I3CPUCR2_PH3_I3CPU_Pos)   /*!< 0x00000800 */
 #define PWR_I3CPUCR2_PH3_I3CPU              PWR_I3CPUCR2_PH3_I3CPU_Msk              /*!< Port H pin 3 I3C pull-up  */
@@ -19328,6 +19764,12 @@ typedef struct
 #define RCC_AHB2RSTR2_OCTOSPI1RST_Pos       (4UL)
 #define RCC_AHB2RSTR2_OCTOSPI1RST_Msk       (0x1UL << RCC_AHB2RSTR2_OCTOSPI1RST_Pos)  /*!< 0x00000010 */
 #define RCC_AHB2RSTR2_OCTOSPI1RST           RCC_AHB2RSTR2_OCTOSPI1RST_Msk             /*!< OCTOSPI1 Reset */
+#if $U3_1M5$
+
+#define RCC_AHB2RSTR2_GFXPAND1RST_Pos       (16UL)
+#define RCC_AHB2RSTR2_GFXPAND1RST_Msk       (0x1UL << RCC_AHB2RSTR2_GFXPAND1RST_Pos)   /*!< 0x00010000 */
+#define RCC_AHB2RSTR2_GFXPAND1RST           RCC_AHB2RSTR2_GFXPAND1RST_Msk              /*!< GFXPAND1 Reset */
+#endif /* $U3_1M5$ */
 
 /********************  Bit definition for RCC_APB1RSTR1 register  **************/
 #define RCC_APB1RSTR1_TIM2RST_Pos           (0UL)
@@ -19559,11 +20001,9 @@ typedef struct
 #define RCC_AHB2ENR1_GPIOHEN_Pos            (7UL)
 #define RCC_AHB2ENR1_GPIOHEN_Msk            (0x1UL << RCC_AHB2ENR1_GPIOHEN_Pos)       /*!< 0x00000080 */
 #define RCC_AHB2ENR1_GPIOHEN                RCC_AHB2ENR1_GPIOHEN_Msk                  /*!< IO port H Enable */
-#if !$U3_256K$
 #define RCC_AHB2ENR1_ADC12EN_Pos            (10UL)
 #define RCC_AHB2ENR1_ADC12EN_Msk            (0x1UL << RCC_AHB2ENR1_ADC12EN_Pos)       /*!< 0x00000400 */
 #define RCC_AHB2ENR1_ADC12EN                RCC_AHB2ENR1_ADC12EN_Msk                  /*!< ADC12 Enable */
-#endif /*!$U3_256K$*/
 #define RCC_AHB2ENR1_DAC1EN_Pos             (11UL)
 #define RCC_AHB2ENR1_DAC1EN_Msk             (0x1UL << RCC_AHB2ENR1_DAC1EN_Pos)        /*!< 0x00000800 */
 #define RCC_AHB2ENR1_DAC1EN                 RCC_AHB2ENR1_DAC1EN_Msk                   /*!< DAC1 Enable */
@@ -19606,9 +20046,25 @@ typedef struct
 #endif /* $U3_2M$ || $U3_1M5$ */
 
 /********************  Bit definition for RCC_AHB2ENR2 register  **************/
+#if $U3_1M5$
+#define RCC_AHB2ENR2_FSMCEN_Pos             (0UL)
+#define RCC_AHB2ENR2_FSMCEN_Msk             (0x1UL << RCC_AHB2ENR2_FSMCEN_Pos)        /*!< 0x00000001 */
+#define RCC_AHB2ENR2_FSMCEN                 RCC_AHB2ENR2_FSMCEN_Msk                   /*!< FSMC Enable */
+#endif /* $U3_1M5$ */
 #define RCC_AHB2ENR2_OCTOSPI1EN_Pos         (4UL)
 #define RCC_AHB2ENR2_OCTOSPI1EN_Msk         (0x1UL << RCC_AHB2ENR2_OCTOSPI1EN_Pos)    /*!< 0x00000010 */
 #define RCC_AHB2ENR2_OCTOSPI1EN             RCC_AHB2ENR2_OCTOSPI1EN_Msk               /*!< OCTOSPI1 Enable */
+#if $U3_1M5$
+#define RCC_AHB2ENR2_OCTOSPI2EN_Pos         (5UL)
+#define RCC_AHB2ENR2_OCTOSPI2EN_Msk         (0x1UL << RCC_AHB2ENR2_OCTOSPI2EN_Pos)    /*!< 0x00000020 */
+#define RCC_AHB2ENR2_OCTOSPI2EN             RCC_AHB2ENR2_OCTOSPI2EN_Msk               /*!< OCTOSPI2 Enable */
+#define RCC_AHB2ENR2_OCTOSPIMEN_Pos         (5UL)
+#define RCC_AHB2ENR2_OCTOSPIMEN_Msk         (0x1UL << RCC_AHB2ENR2_OCTOSPIMEN_Pos)    /*!< 0x00000040 */
+#define RCC_AHB2ENR2_OCTOSPIMEN             RCC_AHB2ENR2_OCTOSPIMEN_Msk               /*!< OCTOSPIM Enable */
+#define RCC_AHB2ENR2_GFXPAND1EN_Pos         (16UL)
+#define RCC_AHB2ENR2_GFXPAND1EN_Msk         (0x1UL << RCC_AHB2ENR2_GFXPAND1EN_Pos)    /*!< 0x00010000 */
+#define RCC_AHB2ENR2_GFXPAND1EN             RCC_AHB2ENR2_GFXPAND1EN_Msk               /*!< GFXPAND1 Enable */
+#endif /* $U3_1M5$ */
 
 /********************  Bit definition for RCC_AHB1ENR2 register  **************/
 #define RCC_AHB1ENR2_PWREN_Pos              (2UL)
@@ -19904,6 +20360,12 @@ typedef struct
 #define RCC_AHB2SLPENR2_OCTOSPI1SLPEN_Pos   (4UL)
 #define RCC_AHB2SLPENR2_OCTOSPI1SLPEN_Msk   (0x1UL << RCC_AHB2SLPENR2_OCTOSPI1SLPEN_Pos)  /*!< 0x00000010 */
 #define RCC_AHB2SLPENR2_OCTOSPI1SLPEN       RCC_AHB2SLPENR2_OCTOSPI1SLPEN_Msk             /*!< OCTOSPI1 Sleep Mode Enable */
+#if $U3_1M5$
+
+#define RCC_AHB2SLPENR2_GFXPAND1SLPEN_Pos   (16UL)
+#define RCC_AHB2SLPENR2_GFXPAND1SLPEN_Msk   (0x1UL << RCC_AHB2SLPENR2_GFXPAND1SLPEN_Pos) /*!< 0x00010000 */
+#define RCC_AHB2SLPENR2_GFXPAND1SLPEN       RCC_AHB2SLPENR2_GFXPAND1SLPEN_Msk            /*!< GFXPAND1 Sleep Mode Enable */
+#endif /* $U3_1M5$ */
 
 /********************  Bit definition for RCC_AHB1SLPENR2 register  **************/
 #define RCC_AHB1SLPENR2_PWRSLPEN_Pos        (2UL)
@@ -20552,41 +21014,41 @@ typedef struct
 /********************  Bits definition for RNG_CR register  *******************/
 #define RNG_CR_RNGEN_Pos                    (2UL)
 #define RNG_CR_RNGEN_Msk                    (0x1UL << RNG_CR_RNGEN_Pos)             /*!< 0x00000004 */
-#define RNG_CR_RNGEN                        RNG_CR_RNGEN_Msk
+#define RNG_CR_RNGEN                        RNG_CR_RNGEN_Msk                        /*!< True random number generator enable */
 #define RNG_CR_IE_Pos                       (3UL)
 #define RNG_CR_IE_Msk                       (0x1UL << RNG_CR_IE_Pos)                /*!< 0x00000008 */
-#define RNG_CR_IE                           RNG_CR_IE_Msk
+#define RNG_CR_IE                           RNG_CR_IE_Msk                           /*!< Interrupt enable */
 #define RNG_CR_CED_Pos                      (5UL)
 #define RNG_CR_CED_Msk                      (0x1UL << RNG_CR_CED_Pos)               /*!< 0x00000020 */
-#define RNG_CR_CED                          RNG_CR_CED_Msk
+#define RNG_CR_CED                          RNG_CR_CED_Msk                          /*!< Clock error detection */
 #define RNG_CR_ARDIS_Pos                    (7UL)
-#define RNG_CR_ARDIS_Msk                    (0x1UL << RNG_CR_ARDIS_Pos)
-#define RNG_CR_ARDIS                        RNG_CR_ARDIS_Msk
+#define RNG_CR_ARDIS_Msk                    (0x1UL << RNG_CR_ARDIS_Pos)             /*!< 0x00000080 */
+#define RNG_CR_ARDIS                        RNG_CR_ARDIS_Msk                        /*!< Auto reset disable */
 #define RNG_CR_RNG_CONFIG3_Pos              (8UL)
-#define RNG_CR_RNG_CONFIG3_Msk              (0xFUL << RNG_CR_RNG_CONFIG3_Pos)
-#define RNG_CR_RNG_CONFIG3                  RNG_CR_RNG_CONFIG3_Msk
+#define RNG_CR_RNG_CONFIG3_Msk              (0xFUL << RNG_CR_RNG_CONFIG3_Pos)       /*!< 0x00000F00 */
+#define RNG_CR_RNG_CONFIG3                  RNG_CR_RNG_CONFIG3_Msk                  /*!< RNG configuration 3 */
 #define RNG_CR_NISTC_Pos                    (12UL)
-#define RNG_CR_NISTC_Msk                    (0x1UL << RNG_CR_NISTC_Pos)
-#define RNG_CR_NISTC                        RNG_CR_NISTC_Msk
+#define RNG_CR_NISTC_Msk                    (0x1UL << RNG_CR_NISTC_Pos)             /*!< 0x00001000 */
+#define RNG_CR_NISTC                        RNG_CR_NISTC_Msk                        /*!< NIST custom */
 #define RNG_CR_RNG_CONFIG2_Pos              (13UL)
-#define RNG_CR_RNG_CONFIG2_Msk              (0x7UL << RNG_CR_RNG_CONFIG2_Pos)
-#define RNG_CR_RNG_CONFIG2                  RNG_CR_RNG_CONFIG2_Msk
+#define RNG_CR_RNG_CONFIG2_Msk              (0x7UL << RNG_CR_RNG_CONFIG2_Pos)       /*!< 0x0000E000 */
+#define RNG_CR_RNG_CONFIG2                  RNG_CR_RNG_CONFIG2_Msk                  /*!< RNG configuration 2 */
 #define RNG_CR_CLKDIV_Pos                   (16UL)
-#define RNG_CR_CLKDIV_Msk                   (0xFUL << RNG_CR_CLKDIV_Pos)
-#define RNG_CR_CLKDIV                       RNG_CR_CLKDIV_Msk
+#define RNG_CR_CLKDIV_Msk                   (0xFUL << RNG_CR_CLKDIV_Pos)            /*!< 0x000F0000 */
+#define RNG_CR_CLKDIV                       RNG_CR_CLKDIV_Msk                       /*!< Clock divider factor */
 #define RNG_CR_CLKDIV_0                     (0x1UL << RNG_CR_CLKDIV_Pos)            /*!< 0x00010000 */
 #define RNG_CR_CLKDIV_1                     (0x2UL << RNG_CR_CLKDIV_Pos)            /*!< 0x00020000 */
 #define RNG_CR_CLKDIV_2                     (0x4UL << RNG_CR_CLKDIV_Pos)            /*!< 0x00040000 */
 #define RNG_CR_CLKDIV_3                     (0x8UL << RNG_CR_CLKDIV_Pos)            /*!< 0x00080000 */
 #define RNG_CR_RNG_CONFIG1_Pos              (20UL)
-#define RNG_CR_RNG_CONFIG1_Msk              (0x3FUL << RNG_CR_RNG_CONFIG1_Pos)
-#define RNG_CR_RNG_CONFIG1                  RNG_CR_RNG_CONFIG1_Msk
+#define RNG_CR_RNG_CONFIG1_Msk              (0xFFUL << RNG_CR_RNG_CONFIG1_Pos)      /*!< 0x0FF00000 */
+#define RNG_CR_RNG_CONFIG1                  RNG_CR_RNG_CONFIG1_Msk                  /*!< RNG configuration 1 */
 #define RNG_CR_CONDRST_Pos                  (30UL)
-#define RNG_CR_CONDRST_Msk                  (0x1UL << RNG_CR_CONDRST_Pos)
-#define RNG_CR_CONDRST                      RNG_CR_CONDRST_Msk
+#define RNG_CR_CONDRST_Msk                  (0x1UL << RNG_CR_CONDRST_Pos)           /*!< 0x40000000 */
+#define RNG_CR_CONDRST                      RNG_CR_CONDRST_Msk                      /*!< Conditioning soft reset */
 #define RNG_CR_CONFIGLOCK_Pos               (31UL)
-#define RNG_CR_CONFIGLOCK_Msk               (0x1UL << RNG_CR_CONFIGLOCK_Pos)
-#define RNG_CR_CONFIGLOCK                   RNG_CR_CONFIGLOCK_Msk
+#define RNG_CR_CONFIGLOCK_Msk               (0x1UL << RNG_CR_CONFIGLOCK_Pos)        /*!< 0x80000000 */
+#define RNG_CR_CONFIGLOCK                   RNG_CR_CONFIGLOCK_Msk                   /*!< RNG configuration lock */
 
 /********************  Bits definition for RNG_SR register  *******************/
 #define RNG_SR_DRDY_Pos                     (0UL)
@@ -20600,7 +21062,7 @@ typedef struct
 #define RNG_SR_SECS                         RNG_SR_SECS_Msk
 #define RNG_SR_BUSY_Pos                     (4UL)
 #define RNG_SR_BUSY_Msk                     (0x1UL << RNG_SR_BUSY_Pos)              /*!< 0x00000010 */
-#define RNG_SR_BUSY                         RNG_SR_BUSY_Msk
+#define RNG_SR_BUSY                         RNG_SR_BUSY_Msk                         /*!< Busy */
 #define RNG_SR_CEIS_Pos                     (5UL)
 #define RNG_SR_CEIS_Msk                     (0x1UL << RNG_SR_CEIS_Pos)              /*!< 0x00000020 */
 #define RNG_SR_CEIS                         RNG_SR_CEIS_Msk
@@ -20610,15 +21072,145 @@ typedef struct
 
 /********************  Bits definition for RNG_NSCR register  *******************/
 #define RNG_NSCR_EN_OSC1_Pos                  (0UL)
-#define RNG_NSCR_EN_OSC1_Msk                  (0x7UL << RNG_NSCR_EN_OSC1_Pos)      /*!< 0x00000007 */
+#define RNG_NSCR_EN_OSC1_Msk                  (0x7UL << RNG_NSCR_EN_OSC1_Pos)       /*!< 0x00000007 */
 #define RNG_NSCR_EN_OSC1                      RNG_NSCR_EN_OSC1_Msk
 #define RNG_NSCR_EN_OSC2_Pos                  (3UL)
-#define RNG_NSCR_EN_OSC2_Msk                  (0x7UL << RNG_NSCR_EN_OSC2_Pos)      /*!< 0x00000038 */
+#define RNG_NSCR_EN_OSC2_Msk                  (0x7UL << RNG_NSCR_EN_OSC2_Pos)       /*!< 0x00000038 */
 #define RNG_NSCR_EN_OSC2                      RNG_NSCR_EN_OSC2_Msk
-#define RNG_NSCR_EN_OSC3_Pos                  (06UL)
-#define RNG_NSCR_EN_OSC3_Msk                  (0x7UL << RNG_NSCR_EN_OSC3_Pos)      /*!< 0x000001C0 */
+#define RNG_NSCR_EN_OSC3_Pos                  (6UL)
+#define RNG_NSCR_EN_OSC3_Msk                  (0x7UL << RNG_NSCR_EN_OSC3_Pos)       /*!< 0x000001C0 */
 #define RNG_NSCR_EN_OSC3                      RNG_NSCR_EN_OSC3_Msk
 
+/********************  Bits definition for RNG_HTCR0 register  *******************/
+#define RNG_HTCR0_HTCFG_Pos                  (0UL)
+#define RNG_HTCR0_HTCFG_Msk                  (0xFFFFFFFFUL << RNG_HTCR0_HTCFG_Pos)    /*!< 0xFFFFFFFF */
+#define RNG_HTCR0_HTCFG                      RNG_HTCR0_HTCFG_Msk
+
+/********************  Bits definition for RNG_HTCR1 register  *******************/
+#define RNG_HTCR1_HTCFG_Pos                  (0UL)
+#define RNG_HTCR1_HTCFG_Msk                  (0xFFFFFFFFUL << RNG_HTCR1_HTCFG_Pos)    /*!< 0xFFFFFFFF */
+#define RNG_HTCR1_HTCFG                      RNG_HTCR1_HTCFG_Msk
+
+/********************  Bits definition for RNG_HTCR2 register  *******************/
+#define RNG_HTCR2_HTCFG_Pos                  (0UL)
+#define RNG_HTCR2_HTCFG_Msk                  (0xFFFFFFFFUL << RNG_HTCR2_HTCFG_Pos)    /*!< 0xFFFFFFFF */
+#define RNG_HTCR2_HTCFG                      RNG_HTCR2_HTCFG_Msk
+
+/********************  Bits definition for RNG_HTCR3 register  *******************/
+#define RNG_HTCR3_HTCFG_Pos                  (0UL)
+#define RNG_HTCR3_HTCFG_Msk                  (0xFFFFFFFFUL << RNG_HTCR3_HTCFG_Pos)    /*!< 0xFFFFFFFF */
+#define RNG_HTCR3_HTCFG                      RNG_HTCR3_HTCFG_Msk
+
+/*************************************  Bit definition for RNG_HTSR0 register  ************************************* */
+#define RNG_HTSR0_RPERRX_Pos                (0UL)
+#define RNG_HTSR0_RPERRX_Msk                (0x1UL << RNG_HTSR0_RPERRX_Pos)         /*!< 0x00000001 */
+#define RNG_HTSR0_RPERRX                    RNG_HTSR0_RPERRX_Msk                    /*!< Repetitive error after the XOR */
+#define RNG_HTSR0_RPERR1_Pos                (1UL)
+#define RNG_HTSR0_RPERR1_Msk                (0x1UL << RNG_HTSR0_RPERR1_Pos)         /*!< 0x00000002 */
+#define RNG_HTSR0_RPERR1                    RNG_HTSR0_RPERR1_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR2_Pos                (2UL)
+#define RNG_HTSR0_RPERR2_Msk                (0x1UL << RNG_HTSR0_RPERR2_Pos)         /*!< 0x00000004 */
+#define RNG_HTSR0_RPERR2                    RNG_HTSR0_RPERR2_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR3_Pos                (3UL)
+#define RNG_HTSR0_RPERR3_Msk                (0x1UL << RNG_HTSR0_RPERR3_Pos)         /*!< 0x00000008 */
+#define RNG_HTSR0_RPERR3                    RNG_HTSR0_RPERR3_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR4_Pos                (4UL)
+#define RNG_HTSR0_RPERR4_Msk                (0x1UL << RNG_HTSR0_RPERR4_Pos)         /*!< 0x00000010 */
+#define RNG_HTSR0_RPERR4                    RNG_HTSR0_RPERR4_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR5_Pos                (5UL)
+#define RNG_HTSR0_RPERR5_Msk                (0x1UL << RNG_HTSR0_RPERR5_Pos)         /*!< 0x00000020 */
+#define RNG_HTSR0_RPERR5                    RNG_HTSR0_RPERR5_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR6_Pos                (6UL)
+#define RNG_HTSR0_RPERR6_Msk                (0x1UL << RNG_HTSR0_RPERR6_Pos)         /*!< 0x00000040 */
+#define RNG_HTSR0_RPERR6                    RNG_HTSR0_RPERR6_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR7_Pos                (7UL)
+#define RNG_HTSR0_RPERR7_Msk                (0x1UL << RNG_HTSR0_RPERR7_Pos)         /*!< 0x00000080 */
+#define RNG_HTSR0_RPERR7                    RNG_HTSR0_RPERR7_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR8_Pos                (8UL)
+#define RNG_HTSR0_RPERR8_Msk                (0x1UL << RNG_HTSR0_RPERR8_Pos)         /*!< 0x00000100 */
+#define RNG_HTSR0_RPERR8                    RNG_HTSR0_RPERR8_Msk                    /*!< Repetitive error for oscillator i */
+#define RNG_HTSR0_RPERR9_Pos                (9UL)
+#define RNG_HTSR0_RPERR9_Msk                (0x1UL << RNG_HTSR0_RPERR9_Pos)         /*!< 0x00000200 */
+#define RNG_HTSR0_RPERR9                    RNG_HTSR0_RPERR9_Msk                    /*!< Repetitive error for oscillator i */
+
+/*************************************  Bit definition for RNG_HTSR1 register  **************************************/
+#define RNG_HTSR1_ADERRX_Pos                (0UL)
+#define RNG_HTSR1_ADERRX_Msk                (0x1UL << RNG_HTSR1_ADERRX_Pos)         /*!< 0x00000001 */
+#define RNG_HTSR1_ADERRX                    RNG_HTSR1_ADERRX_Msk                    /*!< Adaptative error after the XOR */
+#define RNG_HTSR1_ADERR1_Pos                (1UL)
+#define RNG_HTSR1_ADERR1_Msk                (0x1UL << RNG_HTSR1_ADERR1_Pos)         /*!< 0x00000002 */
+#define RNG_HTSR1_ADERR1                    RNG_HTSR1_ADERR1_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR2_Pos                (2UL)
+#define RNG_HTSR1_ADERR2_Msk                (0x1UL << RNG_HTSR1_ADERR2_Pos)         /*!< 0x00000004 */
+#define RNG_HTSR1_ADERR2                    RNG_HTSR1_ADERR2_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR3_Pos                (3UL)
+#define RNG_HTSR1_ADERR3_Msk                (0x1UL << RNG_HTSR1_ADERR3_Pos)         /*!< 0x00000008 */
+#define RNG_HTSR1_ADERR3                    RNG_HTSR1_ADERR3_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR4_Pos                (4UL)
+#define RNG_HTSR1_ADERR4_Msk                (0x1UL << RNG_HTSR1_ADERR4_Pos)         /*!< 0x00000010 */
+#define RNG_HTSR1_ADERR4                    RNG_HTSR1_ADERR4_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR5_Pos                (5UL)
+#define RNG_HTSR1_ADERR5_Msk                (0x1UL << RNG_HTSR1_ADERR5_Pos)         /*!< 0x00000020 */
+#define RNG_HTSR1_ADERR5                    RNG_HTSR1_ADERR5_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR6_Pos                (6UL)
+#define RNG_HTSR1_ADERR6_Msk                (0x1UL << RNG_HTSR1_ADERR6_Pos)         /*!< 0x00000040 */
+#define RNG_HTSR1_ADERR6                    RNG_HTSR1_ADERR6_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR7_Pos                (7UL)
+#define RNG_HTSR1_ADERR7_Msk                (0x1UL << RNG_HTSR1_ADERR7_Pos)         /*!< 0x00000080 */
+#define RNG_HTSR1_ADERR7                    RNG_HTSR1_ADERR7_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR8_Pos                (8UL)
+#define RNG_HTSR1_ADERR8_Msk                (0x1UL << RNG_HTSR1_ADERR8_Pos)         /*!< 0x00000100 */
+#define RNG_HTSR1_ADERR8                    RNG_HTSR1_ADERR8_Msk                    /*!< Adaptative error for oscillator i */
+#define RNG_HTSR1_ADERR9_Pos                (9UL)
+#define RNG_HTSR1_ADERR9_Msk                (0x1UL << RNG_HTSR1_ADERR9_Pos)         /*!< 0x00000200 */
+#define RNG_HTSR1_ADERR9                    RNG_HTSR1_ADERR9_Msk                    /*!< Adaptative error for oscillator i */
+
+/**************************************  Bit definition for RNG_NSMR register  ************************************* */
+#define RNG_NSMR_MOSC1_Pos                  (0UL)
+#define RNG_NSMR_MOSC1_Msk                  (0x1UL << RNG_NSMR_MOSC1_Pos)           /*!< 0x00000001 */
+#define RNG_NSMR_MOSC1                      RNG_NSMR_MOSC1_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC2_Pos                  (1UL)
+#define RNG_NSMR_MOSC2_Msk                  (0x1UL << RNG_NSMR_MOSC2_Pos)           /*!< 0x00000002 */
+#define RNG_NSMR_MOSC2                      RNG_NSMR_MOSC2_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC3_Pos                  (2UL)
+#define RNG_NSMR_MOSC3_Msk                  (0x1UL << RNG_NSMR_MOSC3_Pos)           /*!< 0x00000004 */
+#define RNG_NSMR_MOSC3                      RNG_NSMR_MOSC3_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC4_Pos                  (3UL)
+#define RNG_NSMR_MOSC4_Msk                  (0x1UL << RNG_NSMR_MOSC4_Pos)           /*!< 0x00000008 */
+#define RNG_NSMR_MOSC4                      RNG_NSMR_MOSC4_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC5_Pos                  (4UL)
+#define RNG_NSMR_MOSC5_Msk                  (0x1UL << RNG_NSMR_MOSC5_Pos)           /*!< 0x00000010 */
+#define RNG_NSMR_MOSC5                      RNG_NSMR_MOSC5_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC6_Pos                  (5UL)
+#define RNG_NSMR_MOSC6_Msk                  (0x1UL << RNG_NSMR_MOSC6_Pos)           /*!< 0x00000020 */
+#define RNG_NSMR_MOSC6                      RNG_NSMR_MOSC6_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC7_Pos                  (6UL)
+#define RNG_NSMR_MOSC7_Msk                  (0x1UL << RNG_NSMR_MOSC7_Pos)           /*!< 0x00000040 */
+#define RNG_NSMR_MOSC7                      RNG_NSMR_MOSC7_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC8_Pos                  (7UL)
+#define RNG_NSMR_MOSC8_Msk                  (0x1UL << RNG_NSMR_MOSC8_Pos)           /*!< 0x00000080 */
+#define RNG_NSMR_MOSC8                      RNG_NSMR_MOSC8_Msk                      /*!< Mask oscillator i */
+#define RNG_NSMR_MOSC9_Pos                  (8UL)
+#define RNG_NSMR_MOSC9_Msk                  (0x1UL << RNG_NSMR_MOSC9_Pos)           /*!< 0x00000100 */
+#define RNG_NSMR_MOSC9                      RNG_NSMR_MOSC9_Msk                      /*!< Mask oscillator i */
+
+#if !$U3_512K$ && !$U3_256K$ && !$U3_2M$ && !$U3_1M5$
+/********************  RNG Nist Compliance Values  ******************************/
+#define RNG_HTCRx_VALUE                     (0x0003FFFF)
+#define RNG_CR_NIST_VALUE                   (0x08351F00U)
+#define RNG_HTCR_NIST_VALUE                 (0x6A8BU)
+#define RNG_NSCR_NIST_VALUE                 (0x01FFU)
+#endif
+/********************  NIST candidate certification value *******************/
+#define RNG_CAND_NIST                        (0U)
+#define RNG_CAND_NIST_CR_VALUE               0x08451F00
+#define RNG_CAND_NIST_NSCR_VALUE             0x000001FF
+#define RNG_CAND_NIST_HTCR_VALUE             0x0000AAC7
+
+/********************  GermanBSI candidate certification value *******************/
+#define RNG_CAND_GermanBSI_CR_VALUE          0x08301F00
+#define RNG_CAND_GermanBSI_NSCR_VALUE        0x000001FF
+#define RNG_CAND_GermanBSI_HTCR_VALUE        0x0000AAC7
 /******************************************************************************/
 /*                                                                            */
 /*                           Real-Time Clock (RTC)                            */
@@ -26213,7 +26805,9 @@ typedef struct
 
 #define IS_ADC_MULTIMODE_MASTER_INSTANCE(INSTANCE) (((INSTANCE) == ADC1_NS) || ((INSTANCE) == ADC1_S))
 
-#if !$U3_256K$
+#if $U3_256K$
+#define IS_ADC_COMMON_INSTANCE(INSTANCE) (((INSTANCE) == ADC1_COMMON_NS))
+#else
 #define IS_ADC_COMMON_INSTANCE(INSTANCE) (((INSTANCE) == ADC12_COMMON_NS) || ((INSTANCE) == ADC12_COMMON_S))
 #endif /*!$U3_256K$*/
 
@@ -26402,7 +26996,11 @@ typedef struct
                                          ((INSTANCE) == OPAMP2_NS) || ((INSTANCE) == OPAMP2_S))
 
 /******************************* OSPI Instances *******************************/
+#if !$U3_1M5$
 #define IS_OSPI_ALL_INSTANCE(INSTANCE) (((INSTANCE) == OCTOSPI1_NS) || ((INSTANCE) == OCTOSPI1_S))
+#else
+#define IS_OSPI_ALL_INSTANCE(INSTANCE) (((INSTANCE) == OCTOSPI1_NS) || ((INSTANCE) == OCTOSPI1_S) || ((INSTANCE) == OCTOSPI2_NS) || ((INSTANCE) == OCTOSPI2_S))
+#endif /* !$U3_1M5$ */
 
 /****************************** RAMCFG Instances ********************************/
 #if $U3_2M$ || $U3_1M5$
@@ -26498,6 +27096,8 @@ typedef struct
 #else /*!$U3_256K$*/
 #define IS_SPI_ALL_INSTANCE(INSTANCE) (((INSTANCE) == SPI1_NS) || ((INSTANCE) == SPI1_S) || \
                                        ((INSTANCE) == SPI2_NS) || ((INSTANCE) == SPI2_S))
+
+#define IS_SPI_LIMITED_INSTANCE(INSTANCE) (0)
 #endif /**!$U3_256K$*/
 
 #define IS_SPI_FULL_INSTANCE(INSTANCE) (((INSTANCE) == SPI1_NS) || ((INSTANCE) == SPI1_S) || \
@@ -26512,6 +27112,8 @@ typedef struct
 #elif $U3_2M$
 #define IS_SPI_GRP2_INSTANCE(INSTANCE)  (((INSTANCE) == SPI3_NS) || ((INSTANCE) == SPI3_S) || \
                                          ((INSTANCE) == SPI4_NS) || ((INSTANCE) == SPI4_S))
+#else /*$U3_256k$*/
+#define IS_SPI_GRP2_INSTANCE(INSTANCE)  (0)
 #endif /**!$U3_256K$ && !$U3_2M$*/
 #if $U3_LCD$
 /****************** LCD Instances : All supported instances *****************/
@@ -27251,7 +27853,7 @@ typedef struct
 #define IS_UART_FIFO_INSTANCE(INSTANCE) (((INSTANCE) == USART1_NS)  || ((INSTANCE) == USART1_S) || \
                                          ((INSTANCE) == USART3_NS)  || ((INSTANCE) == USART3_S) || \
                                          ((INSTANCE) == UART4_NS)   || ((INSTANCE) == UART4_S)  || \
-                                         ((INSTANCE) == LPUART1_NS) || ((INSTANCE) == LPUART1_S)) 
+                                         ((INSTANCE) == LPUART1_NS) || ((INSTANCE) == LPUART1_S))
 #endif/*!$U3_256K$*/
 
 /*********************** UART Instances : SPI Slave mode **********************/
@@ -27383,17 +27985,18 @@ typedef struct
 #define IS_PCD_ALL_INSTANCE(INSTANCE) (((INSTANCE) == USB_DRD_FS_NS) || ((INSTANCE) == USB_DRD_FS_S))
 
 #else /* CPU_IN_SECURE_STATE */
-#if !$U3_256K$
 /******************************* ADC Instances ********************************/
-#define IS_ADC_ALL_INSTANCE(INSTANCE) (((INSTANCE) == ADC1_NS) || ((INSTANCE) == ADC2_NS))
+#if $U3_256K$
+#define IS_ADC_ALL_INSTANCE(INSTANCE) (((INSTANCE) == ADC1_NS))
 #else
-/******************************* ADC Instances ********************************/
-#define IS_ADC_ALL_INSTANCE(INSTANCE) ((INSTANCE) == ADC1_NS)
-#endif /*!$U3_256K$*/
+#define IS_ADC_ALL_INSTANCE(INSTANCE) (((INSTANCE) == ADC1_NS) || ((INSTANCE) == ADC2_NS))
+#endif
 
 #define IS_ADC_MULTIMODE_MASTER_INSTANCE(INSTANCE) ((INSTANCE) == ADC1_NS)
 
-#if !$U3_256K$
+#if $U3_256K$
+#define IS_ADC_COMMON_INSTANCE(INSTANCE) ((INSTANCE) == ADC1_COMMON_NS)
+#else
 #define IS_ADC_COMMON_INSTANCE(INSTANCE) ((INSTANCE) == ADC12_COMMON_NS)
 #endif /*!$U3_256K$*/
 #if $U3_CRYPTO$
@@ -27563,7 +28166,12 @@ typedef struct
 #define IS_OPAMP_ALL_INSTANCE(INSTANCE) (((INSTANCE) == OPAMP1_NS) || ((INSTANCE) == OPAMP2_NS))
 
 /******************************* OSPI Instances *******************************/
+#if !$U3_1M5$
 #define IS_OSPI_ALL_INSTANCE(INSTANCE)  ((INSTANCE) == OCTOSPI1_NS)
+#else
+#define IS_OSPI_ALL_INSTANCE(INSTANCE)  (((INSTANCE) == OCTOSPI1_NS) || \
+                                         ((INSTANCE) == OCTOSPI2_NS))
+#endif /* !$U3_1M5$ */
 
 /****************************** RAMCFG Instances ********************************/
 #if $U3_2M$ || $U3_1M5$
@@ -27658,6 +28266,8 @@ typedef struct
 #else /*!$U3_256K$*/
 #define IS_SPI_ALL_INSTANCE(INSTANCE) (((INSTANCE) == SPI1_NS) || \
                                        ((INSTANCE) == SPI2_NS))
+
+#define IS_SPI_LIMITED_INSTANCE(INSTANCE) (0)
 #endif /*!$U3_256K$*/
 
 #define IS_SPI_FULL_INSTANCE(INSTANCE) (((INSTANCE) == SPI1_NS) || \
@@ -27672,6 +28282,8 @@ typedef struct
 #elif $U3_2M$
 #define IS_SPI_GRP2_INSTANCE(INSTANCE) (((INSTANCE) == SPI3_NS) || \
                                         ((INSTANCE) == SPI4_NS))
+#else /*$U3_256k$*/
+#define IS_SPI_GRP2_INSTANCE(INSTANCE)  (0)
 #endif /*!$U3_256K$*/
 #if $U3_LCD$
 /****************** LCD Instances : All supported instances *****************/
@@ -28403,7 +29015,7 @@ typedef struct
                                          ((INSTANCE) == UART4_NS)   || \
                                          ((INSTANCE) == UART5_NS)   || \
                                          ((INSTANCE) == LPUART1_NS))
-#else /*!$U3_256K$*/ 
+#else /*!$U3_256K$*/
 #define IS_UART_INSTANCE(INSTANCE) (((INSTANCE) == USART1_NS) || \
                                     ((INSTANCE) == USART3_NS) || \
                                     ((INSTANCE) == UART4_NS))
@@ -28545,7 +29157,7 @@ typedef struct
 #define IS_PCD_ALL_INSTANCE(INSTANCE) ((INSTANCE) == USB_DRD_FS_NS)
 
 #endif /* CPU_IN_SECURE_STATE */
-/** @} */ /* End of group STM32U5xx_Peripheral_Exported_macros */
+/** @} */ /* End of group STM32U3xx_Peripheral_Exported_macros */
 
 /** @} */ /* End of group $PRODUCTNAME_UC$ */
 

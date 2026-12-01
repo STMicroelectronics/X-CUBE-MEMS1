@@ -42,14 +42,18 @@ extern "C" {
 #endif /* BSP_HYBRID_SENSORS */
 
 void BSP_SENSOR_ACC_Read_Register(uint8_t Reg, uint8_t *Data);
+void BSP_SENSOR_ACC_Read_Register_Instance(uint8_t AccInstance, uint8_t Reg, uint8_t *Data);
 void BSP_SENSOR_GYR_Read_Register(uint8_t Reg, uint8_t *Data);
+void BSP_SENSOR_GYR_Read_Register_Instance(uint8_t GyrInstance, uint8_t Reg, uint8_t *Data);
 void BSP_SENSOR_MAG_Read_Register(uint8_t Reg, uint8_t *Data);
 void BSP_SENSOR_PRESS_Read_Register(uint8_t Reg, uint8_t *Data);
 void BSP_SENSOR_TEMP_Read_Register(uint8_t Reg, uint8_t *Data);
 void BSP_SENSOR_HUM_Read_Register(uint8_t Reg, uint8_t *Data);
 
 void BSP_SENSOR_ACC_Write_Register(uint8_t Reg, uint8_t Data);
+void BSP_SENSOR_ACC_Write_Register_Instance(uint8_t AccInstance, uint8_t Reg, uint8_t Data);
 void BSP_SENSOR_GYR_Write_Register(uint8_t Reg, uint8_t Data);
+void BSP_SENSOR_GYR_Write_Register_Instance(uint8_t GyrInstance, uint8_t Reg, uint8_t Data);
 void BSP_SENSOR_MAG_Write_Register(uint8_t Reg, uint8_t Data);
 void BSP_SENSOR_PRESS_Write_Register(uint8_t Reg, uint8_t Data);
 void BSP_SENSOR_TEMP_Write_Register(uint8_t Reg, uint8_t Data);
@@ -99,6 +103,16 @@ void BSP_SENSOR_TEMP_GetSensitivity(uint16_t *Value);
 void BSP_SENSOR_Gas_Set_Humidity(float Value);
 void BSP_SENSOR_Gas_Set_Temperature(float Value);
 #endif /* AIRQUALITY_SGP40_DEMO */
+
+#if (defined FUSIONMULTIIMULITE_2XASM330LHB_DEMO)
+void BSP_SENSOR_ACC_GetOrientation(uint8_t AccInstance, char *Orientation);
+void BSP_SENSOR_GYR_GetOrientation(uint8_t GyrInstance, char *Orientation);
+#endif /* FUSIONMULTIIMULITE_2XASM330LHB_DEMO */
+
+#if ((defined ACTIVITYRECOHEARABLE_LSM6DSV16B_DEMO) || \
+     (defined PEDOMETERHEARABLE_LSM6DSV16B_DEMO))
+void BSP_SENSOR_ACC_GetOrientation(char *Orientation);
+#endif /* <APPLICATION>HEARABLE_LSM6DSV16B_DEMO */
 
 #ifdef __cplusplus
 }

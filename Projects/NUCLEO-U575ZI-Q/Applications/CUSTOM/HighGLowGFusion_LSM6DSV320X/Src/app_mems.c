@@ -2,7 +2,7 @@
   ******************************************************************************
   * File Name          : app_mems.c
   * Description        : This file provides code for the configuration
-  *                      of the STMicroelectronics.X-CUBE-MEMS1.13.0.0 instances.
+  *                      of the STMicroelectronics.X-CUBE-MEMS1.13.1.0 instances.
   ******************************************************************************
   * @attention
   *
@@ -48,7 +48,6 @@ extern "C" {
 #define FSM_THRESHOLD2_DEFAULT  0x4840 /* Low-g value to turn off high-g sensor as IEEE 754 half-precision, set to 8.5g */
 
 /* Public variables ----------------------------------------------------------*/
-volatile uint8_t DataLoggerActive = 0;
 volatile uint32_t SensorsEnabled = 0;
 char LibVersion[35];
 int32_t LibVersionLen;
